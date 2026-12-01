@@ -1,3 +1,4 @@
+import { versionDe, servirVersion } from "./_idiomas.js";
 // Cabeceras de seguridad para todas las respuestas (páginas estáticas y API).
 const CSP = [
   "default-src 'self'",
@@ -21,7 +22,8 @@ export async function onRequest(context) {
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
-  const res = await context.next();
+  const version = versionDe(url.pathname);
+  const res = version ? await servirVersion(context, version) : await context.next();
   const r = new Response(res.body, res);
   const h = r.headers;
   h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
