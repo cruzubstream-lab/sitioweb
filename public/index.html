@@ -73,6 +73,48 @@ main p,main h1,main h2,main h3{text-shadow:0 1px 3px #03040fcc}
 .aviso-cookies[hidden]{display:none}
 .aviso-cookies p{margin:0;font-size:.92rem;color:var(--tenue)}
 .aviso-cookies .btn-mini{flex:none}
+/* Donaciones */
+.don-meta{position:relative;display:grid;gap:14px;padding:28px;background:linear-gradient(135deg,#2a1708cc,var(--noche-2) 55%);border:2px solid var(--oro);box-shadow:0 0 0 4px #6b350055}
+.don-cifras{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.don-rec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.don-rec b{font-family:var(--f-pixel);font-size:clamp(2.6rem,9vw,4.2rem);line-height:1;color:var(--oro);text-shadow:4px 4px 0 #6b3500}
+.don-rec span{font-family:var(--f-pixel);font-size:1.3rem}
+.don-obj{color:var(--tenue);font-weight:600}
+.don-obj b{font-family:var(--f-pixel);font-size:1.4rem;color:var(--texto)}
+.don-barra{position:relative;height:38px;background:#06102a;border:3px solid #000;box-shadow:inset 0 0 0 3px #22386b;overflow:hidden}
+.don-relleno{position:relative;height:100%;width:0;min-width:0;background:repeating-linear-gradient(90deg,#ffb000 0 18px,#ffc640 18px 36px);box-shadow:inset 0 -6px 0 #b85a00,inset 0 6px 0 #ffe08a;transition:width 1.6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;overflow:hidden}
+.don-relleno::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#ffffff88 45%,transparent 70%);transform:translateX(-100%);animation:don-brillo 2.6s ease-in-out infinite}
+.don-relleno{background-size:36px 100%;animation:don-avanza 1.2s linear infinite}
+@keyframes don-avanza{to{background-position:36px 0}}
+@keyframes don-brillo{60%,100%{transform:translateX(100%)}}
+.don-pct{position:relative;z-index:1;font-family:var(--f-pixel);font-weight:700;color:#3a1d00;padding:0 8px;white-space:nowrap}
+.don-barra.poco .don-pct{position:absolute;left:100%;color:var(--oro)}
+.don-relleno.poco-ancho{overflow:visible}
+.don-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;color:var(--tenue);font-weight:600}
+.don-pie b{color:var(--texto);font-family:var(--f-pixel);font-size:1.15rem}
+.don-listo{color:var(--ok);font-family:var(--f-pixel);font-size:1.2rem}
+.don-act{font-size:.85rem;font-weight:400}
+.don-admin{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:6px;padding:14px;border:2px dashed var(--azul);background:#06102acc}
+.don-admin[hidden]{display:none}
+.don-admin label{display:grid;gap:4px;font-size:.88rem;color:var(--tenue)}
+.don-admin input{width:130px;font:inherit;font-size:1rem;padding:8px 10px;background:#0b1630;color:var(--texto);border:2px solid var(--borde)}
+.don-admin-msg{font-size:.9rem;color:var(--ok)}
+.don-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:860px){.don-grid{grid-template-columns:1fr}}
+.don-lista{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--tenue)}
+.don-lista b{color:var(--texto)}
+.don-contacto{display:grid;gap:6px}
+.don-contacto small{color:var(--tenue)}
+.don-label{font-weight:700;font-size:.9rem}
+.don-gratis{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;background:var(--noche-2);border:2px dashed #3c9a5a}
+.don-gratis > div:first-child{display:grid;gap:6px;flex:1 1 320px}
+.don-gratis h3{font-family:var(--f-pixel);font-size:1.4rem;color:var(--ok)}
+.don-gratis p{color:var(--tenue)}
+.don-gratis-btns{display:flex;flex-wrap:wrap;gap:12px}
+.pcard.donacion{border-color:var(--oro)}
+.pcard.donacion b{color:var(--oro)}
+.pcard.donacion em{font-style:normal;color:var(--texto);font-weight:700}
+@media (prefers-reduced-motion: reduce){.don-relleno,.don-relleno::after{animation:none}.don-relleno{transition:none}}
 #espacio{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;display:block}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 a{color:var(--azul)}
@@ -547,6 +589,7 @@ footer a{color:var(--tenue)}
       <a href="#stryxstream">StryxStream</a>
       <a href="#sorteo">Sorteos</a>
       <a href="#proyectos">Próximamente</a>
+      <a href="#donar">Donar</a>
       <a href="#partners">Partners</a>
       <a href="#foro">Foro</a>
       <a href="#comunidad">Comunidad</a>
@@ -574,6 +617,7 @@ footer a{color:var(--tenue)}
         <a class="pcard destacada" href="#hyropix"><b>HyroPix</b><span>Editor de fotos, video y renders 3D para Mac y Windows. Gratis.</span><i aria-hidden="true">→</i></a>
         <a class="pcard" href="#stryxstream"><b>StryxStream</b><span>Chat unificado, overlays para OBS, VTuber y multistream. Para streamers.</span><i aria-hidden="true">→</i></a>
         <a class="pcard" href="#sorteo"><b>Sorteos</b><span>Participa y vota en el sorteo de la comunidad.</span><i aria-hidden="true">→</i></a>
+        <a class="pcard donacion" href="#donar"><b>Donar</b><span>Ayúdanos a crear la Hyro Network: llevamos <em id="pc-don">$40 de $600</em>.</span><i aria-hidden="true">→</i></a>
         <a class="pcard" href="#proyectos"><b>Próximamente</b><span>Nuestra network y el nuevo launcher.</span><i aria-hidden="true">→</i></a>
         <a class="pcard" href="#partners"><b>Partners</b><span>Creadores que forman parte de Hyro.</span><i aria-hidden="true">→</i></a>
         <a class="pcard" href="#foro"><b>Foro</b><span>Preguntas, ideas y conversación.</span><i aria-hidden="true">→</i></a>
@@ -1046,6 +1090,87 @@ footer a{color:var(--tenue)}
     </div>
   </section>
 
+  <section class="bloque" id="donar" data-slide="donar">
+    <div class="envoltura">
+      <div class="cabecera">
+        <span class="etiqueta" style="color:var(--oro)">Donaciones · Hyro Network</span>
+        <h2>Ayúdanos a crear la Hyro Network</h2>
+        <p>Queremos tener nuestro propio servidor de Minecraft para toda la comunidad: un lugar donde jugar juntos, sin lag, con eventos y modos de juego hechos por nosotros. Para lograrlo nos hemos puesto una meta.</p>
+      </div>
+
+      <div class="don-meta" id="don-caja" aria-live="polite">
+        <div class="don-cifras">
+          <div class="don-rec"><b id="don-rec">$40</b><span>recaudados</span></div>
+          <div class="don-obj"><span>Meta:</span> <b id="don-meta">$600 USD</b></div>
+        </div>
+        <div class="don-barra" role="progressbar" aria-label="Progreso de las donaciones" aria-valuemin="0" aria-valuemax="600" aria-valuenow="40" id="don-barra">
+          <div class="don-relleno" id="don-relleno"><span class="don-pct" id="don-pct">7 %</span></div>
+        </div>
+        <div class="don-pie">
+          <span id="don-faltan-txt"><span>Faltan</span> <b id="don-faltan">$560</b></span>
+          <span class="don-listo" id="don-listo" hidden>¡Meta cumplida!</span>
+          <span class="don-act" id="don-act"></span>
+        </div>
+
+        <form class="don-admin" id="don-admin" hidden>
+          <span class="etiqueta">Solo admin</span>
+          <label>Recaudado (USD) <input type="number" id="don-in-rec" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
+          <label>Meta (USD) <input type="number" id="don-in-meta" min="1" max="1000000" step="0.01" inputmode="decimal" required></label>
+          <button class="btn-mini lleno" type="submit" id="don-guardar">Guardar</button>
+          <span class="don-admin-msg" id="don-admin-msg" role="status"></span>
+        </form>
+      </div>
+
+      <div class="don-grid">
+        <article class="panel">
+          <span class="etiqueta">Transparencia</span>
+          <h3>¿En qué se usará el dinero?</h3>
+          <p>Todo lo que se done se usará <b>únicamente para la network</b>, nuestro servidor de Minecraft para la comunidad:</p>
+          <ul class="don-lista">
+            <li><b>Un servidor potente</b> encendido las 24 horas, para jugar sin lag aunque haya mucha gente conectada.</li>
+            <li><b>Protección y copias de seguridad</b>, para que nadie tumbe el servidor y no se pierda tu progreso.</li>
+            <li><b>Modos de juego, mapas y eventos</b> creados para la comunidad Hyro.</li>
+            <li><b>Herramientas para el equipo</b>, para moderar, arreglar fallos y crear contenido más rápido.</li>
+            <li><b>Dar a conocer la network</b> para que llegue más gente y la experiencia sea mejor para todos.</li>
+          </ul>
+          <p>Iremos actualizando la barra cada vez que recibamos una donación.</p>
+        </article>
+
+        <article class="panel don-como">
+          <span class="etiqueta">Cómo donar</span>
+          <h3>Cualquier cantidad ayuda</h3>
+          <p>No importa cuánto sea: 1 dólar también cuenta. Escríbenos y dinos que quieres donar; te explicamos cómo hacerlo, paso a paso.</p>
+          <div class="don-contacto">
+            <span class="don-label">Correo</span>
+            <div class="correo">
+              <output data-correo>contact [arroba] info.hyrostudios.com</output>
+              <button class="copiar" type="button" data-copiar="correo">Copiar</button>
+            </div>
+          </div>
+          <div class="don-contacto">
+            <span class="don-label">Discord (personal)</span>
+            <div class="correo">
+              <output data-no-traducir>cruzub</output>
+              <button class="copiar" type="button" data-copiar="cruzub">Copiar</button>
+            </div>
+            <small>En Discord, busca el usuario <b data-no-traducir>cruzub</b> y mándale un mensaje.</small>
+          </div>
+        </article>
+      </div>
+
+      <article class="don-gratis">
+        <div>
+          <h3>Donar no es obligatorio</h3>
+          <p>Si no puedes donar, también nos ayudas muchísimo: comparte esta página, síguenos en redes y visita la web. ¡Cualquier ayuda importa! :)</p>
+        </div>
+        <div class="don-gratis-btns">
+          <button class="btn azul" type="button" id="don-compartir">Compartir</button>
+          <a class="btn fantasma" href="#redes">Seguirnos</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="bloque" id="foro" data-slide="foro">
     <div class="envoltura">
       <div class="cabecera">
@@ -1136,7 +1261,8 @@ footer a{color:var(--tenue)}
         <a data-correo-link href="#contacto" style="font-size:.92rem">Abrir en mi correo</a>
         <div class="donar">
           <h3>¿Quieres apoyarnos?</h3>
-          <p>Si quieres donar, te lo agradeceríamos muchísimo. Tu donación será para mejorar el servidor y para la comunidad. No es obligatorio donar, pero si quieres hacerlo, contáctanos al correo de arriba.</p>
+          <p>Estamos reuniendo dinero para crear la Hyro Network, nuestro servidor de Minecraft para la comunidad.</p>
+          <a href="#donar">Ver la meta de donaciones →</a>
         </div>
       </div>
     </div>
@@ -1421,6 +1547,88 @@ async function cargarSesion(){
   } catch(e) { yo = null; }
   pintarCuenta();
 }
+
+/* ===== Donaciones ===== */
+(function(){
+  const caja = $("don-caja"); if (!caja) return;
+  let datos = { recaudado: 40, meta: 600 }, animado = false;
+  const usd = n => "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  function pintar(animar){
+    const r = Math.max(0, datos.recaudado), m = Math.max(1, datos.meta);
+    const pct = Math.min(100, r / m * 100), pctTxt = (pct >= 10 || pct === 0 ? Math.round(pct) : pct.toFixed(1)) + " %";
+    $("don-meta").textContent = usd(m) + " USD";
+    $("don-faltan").textContent = usd(Math.max(0, m - r));
+    const lleno = r >= m;
+    $("don-faltan-txt").hidden = lleno; $("don-listo").hidden = !lleno;
+    const barra = $("don-barra"), rel = $("don-relleno");
+    barra.setAttribute("aria-valuemax", m); barra.setAttribute("aria-valuenow", r);
+    barra.classList.toggle("poco", pct < 12); rel.classList.toggle("poco-ancho", pct < 12);
+    $("don-pct").textContent = pctTxt;
+    const pc = $("pc-don"); if (pc) pc.textContent = usd(r) + " / " + usd(m);
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animar || quieto) { rel.style.width = pct + "%"; $("don-rec").textContent = usd(r); return; }
+    rel.style.width = "0%";
+    requestAnimationFrame(() => requestAnimationFrame(() => { rel.style.width = pct + "%"; }));
+    const t0 = performance.now(), dur = 1600;
+    (function paso(t){
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      $("don-rec").textContent = usd(r * e);
+      if (k < 1) requestAnimationFrame(paso);
+    })(t0);
+  }
+  function animarSiSeVe(){
+    if (animado) return;
+    const sec = $("donar"); if (!sec.classList.contains("activa")) return;
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { animado = true; io.disconnect(); pintar(true); } }, { threshold: .35 });
+    io.observe(caja);
+  }
+  window.addEventListener("hashchange", () => setTimeout(animarSiSeVe, 50));
+  fetch("/api/donaciones", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.ok) {
+      datos = { recaudado: d.recaudado, meta: d.meta };
+      if (d.actualizado) $("don-act").textContent = new Date(d.actualizado).toLocaleDateString(document.documentElement.lang || "es", { day: "numeric", month: "long", year: "numeric" });
+    }
+  }).catch(() => {}).finally(() => { pintar(false); animado = false; setTimeout(animarSiSeVe, 50); });
+  pintar(false);
+
+  /* Panel de admin: solo aparece si tu cuenta es administradora */
+  const form = $("don-admin");
+  function mirarAdmin(){
+    if (yo && yo.admin) { form.hidden = false; $("don-in-rec").value = datos.recaudado; $("don-in-meta").value = datos.meta; }
+    else form.hidden = true;
+  }
+  let intentos = 0; const t = setInterval(() => { mirarAdmin(); if (++intentos > 20 || (yo && yo.admin)) clearInterval(t); }, 500);
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("don-admin-msg"); msg.style.color = ""; msg.textContent = "Guardando…";
+    try {
+      const r = await fetch("/api/donaciones", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ recaudado: Number($("don-in-rec").value), meta: Number($("don-in-meta").value) }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || "No se pudo guardar.");
+      datos = { recaudado: d.recaudado, meta: d.meta };
+      $("don-act").textContent = new Date(d.actualizado).toLocaleDateString(document.documentElement.lang || "es", { day: "numeric", month: "long", year: "numeric" });
+      pintar(true); msg.textContent = "¡Listo!";
+    } catch (err) { msg.style.color = "#ff8a8a"; msg.textContent = err.message || "No se pudo guardar."; }
+  });
+
+  /* Copiar correo o Discord */
+  document.querySelectorAll("[data-copiar]").forEach(b => b.addEventListener("click", async () => {
+    const v = b.dataset.copiar === "correo" ? ["contact", "info.hyrostudios.com"].join("@") : b.dataset.copiar;
+    try { await navigator.clipboard.writeText(v); b.textContent = "Copiado"; } catch (e) { b.textContent = "Selecciónalo y copia"; }
+    setTimeout(() => { b.textContent = "Copiar"; }, 1800);
+  }));
+
+  /* Compartir */
+  $("don-compartir").addEventListener("click", async function(){
+    const url = "https://hyrostudios.com/#donar";
+    const texto = "Ayuda a Hyro Studios a crear la Hyro Network, un servidor de Minecraft para toda la comunidad";
+    try {
+      if (navigator.share) { await navigator.share({ title: "Hyro Network", text: texto, url }); return; }
+      await navigator.clipboard.writeText(url); this.textContent = "Enlace copiado";
+    } catch (e) { if (e && e.name === "AbortError") return; this.textContent = "Enlace copiado"; try { await navigator.clipboard.writeText(url); } catch (_) {} }
+    setTimeout(() => { this.textContent = "Compartir"; }, 2000);
+  });
+})();
 
 /* Spoiler del launcher */
 $("spoiler").addEventListener("click", function(){
@@ -1732,8 +1940,8 @@ fetch("/descargas/stryxstream.json",{cache:"no-store"}).then(r=>r.ok?r.json():nu
 <script>
 /* Pantallas: cada sección de la web se muestra sola, con una portada principal */
 (function(){
-  var orden = ["inicio","hyropix","stryxstream","sorteo","proyectos","partners","foro","comunidad"];
-  var nombres = {inicio:"Inicio",hyropix:"HyroPix",stryxstream:"StryxStream",sorteo:"Sorteos",proyectos:"Próximamente",partners:"Partners",foro:"Foro",comunidad:"Comunidad"};
+  var orden = ["inicio","hyropix","stryxstream","sorteo","proyectos","donar","partners","foro","comunidad"];
+  var nombres = {inicio:"Inicio",hyropix:"HyroPix",stryxstream:"StryxStream",sorteo:"Sorteos",proyectos:"Próximamente",donar:"Donar",partners:"Partners",foro:"Foro",comunidad:"Comunidad"};
   var slides = [].slice.call(document.querySelectorAll("main>[data-slide]"));
   var base = document.title, actual = null, primera = true;
   orden.forEach(function(id, i){
