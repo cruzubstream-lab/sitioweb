@@ -1112,13 +1112,7 @@ footer a{color:var(--tenue)}
           <span class="don-act" id="don-act"></span>
         </div>
 
-        <form class="don-admin" id="don-admin" hidden>
-          <span class="etiqueta">Solo admin</span>
-          <label>Recaudado (USD) <input type="number" id="don-in-rec" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
-          <label>Meta (USD) <input type="number" id="don-in-meta" min="1" max="1000000" step="0.01" inputmode="decimal" required></label>
-          <button class="btn-mini lleno" type="submit" id="don-guardar">Guardar</button>
-          <span class="don-admin-msg" id="don-admin-msg" role="status"></span>
-        </form>
+        <div id="don-admin-slot"></div>
       </div>
 
       <div class="don-grid">
@@ -1523,6 +1517,7 @@ $("btn-discord").onclick = () => {
 document.querySelectorAll("[data-entrar]").forEach(b => b.addEventListener("click", () => abrirLogin()));
 
 function pintarCuenta(){
+  if (window.hsDonacionesAdmin) window.hsDonacionesAdmin();
   const c = $("cuenta"); c.textContent = "";
   if (yo) {
     const img = document.createElement("img"); img.src = yo.avatar; img.alt = "";
@@ -1591,25 +1586,35 @@ async function cargarSesion(){
   }).catch(() => {}).finally(() => { pintar(false); animado = false; setTimeout(animarSiSeVe, 50); });
   pintar(false);
 
-  /* Panel de admin: solo aparece si tu cuenta es administradora */
-  const form = $("don-admin");
-  function mirarAdmin(){
-    if (yo && yo.admin) { form.hidden = false; $("don-in-rec").value = datos.recaudado; $("don-in-meta").value = datos.meta; }
-    else form.hidden = true;
+  /* Panel de admin: no existe en la página; solo se crea si la sesión actual es de un administrador */
+  const slot = $("don-admin-slot");
+  function quitarAdmin(){ slot.replaceChildren(); }
+  function crearAdmin(){
+    if (slot.firstChild) return;
+    const f = document.createElement("form"); f.className = "don-admin";
+    f.innerHTML = '<span class="etiqueta">Solo admin</span>' +
+      '<label>Recaudado (USD) <input type="number" name="rec" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>' +
+      '<label>Meta (USD) <input type="number" name="meta" min="1" max="1000000" step="0.01" inputmode="decimal" required></label>' +
+      '<button class="btn-mini lleno" type="submit">Guardar</button><span class="don-admin-msg" role="status"></span>';
+    f.rec.value = datos.recaudado; f.meta.value = datos.meta;
+    const msg = f.querySelector(".don-admin-msg");
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      msg.style.color = ""; msg.textContent = "Guardando…";
+      try {
+        const r = await fetch("/api/donaciones", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ recaudado: Number(f.rec.value), meta: Number(f.meta.value) }) });
+        if (r.status === 403) { quitarAdmin(); return; }
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || "No se pudo guardar.");
+        datos = { recaudado: d.recaudado, meta: d.meta };
+        $("don-act").textContent = new Date(d.actualizado).toLocaleDateString(document.documentElement.lang || "es", { day: "numeric", month: "long", year: "numeric" });
+        pintar(true); msg.textContent = "¡Listo!";
+      } catch (err) { msg.style.color = "#ff8a8a"; msg.textContent = err.message || "No se pudo guardar."; }
+    });
+    slot.appendChild(f);
   }
-  let intentos = 0; const t = setInterval(() => { mirarAdmin(); if (++intentos > 20 || (yo && yo.admin)) clearInterval(t); }, 500);
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const msg = $("don-admin-msg"); msg.style.color = ""; msg.textContent = "Guardando…";
-    try {
-      const r = await fetch("/api/donaciones", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ recaudado: Number($("don-in-rec").value), meta: Number($("don-in-meta").value) }) });
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.error || "No se pudo guardar.");
-      datos = { recaudado: d.recaudado, meta: d.meta };
-      $("don-act").textContent = new Date(d.actualizado).toLocaleDateString(document.documentElement.lang || "es", { day: "numeric", month: "long", year: "numeric" });
-      pintar(true); msg.textContent = "¡Listo!";
-    } catch (err) { msg.style.color = "#ff8a8a"; msg.textContent = err.message || "No se pudo guardar."; }
-  });
+  window.hsDonacionesAdmin = function(){ if (yo && yo.admin === true) crearAdmin(); else quitarAdmin(); };
+  window.hsDonacionesAdmin();
 
   /* Copiar correo o Discord */
   document.querySelectorAll("[data-copiar]").forEach(b => b.addEventListener("click", async () => {
