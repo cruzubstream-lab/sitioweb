@@ -1,6 +1,6 @@
-:HL["/webs/_next/static/chunks/1ccp1zqvre_aa.css","style"]
+:HL["/webs/_next/static/chunks/1eoca7w2cdai1.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"tech-store","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":[]},"h":393312,"c":"$Q2"}]]
-0:{"b":"t_bGW0Gf8oebhS_vA7ywy","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"MTrc6t-WJpXRtkuLpH1CQ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
