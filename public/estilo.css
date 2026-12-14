@@ -275,3 +275,11 @@ footer a:hover{text-decoration:underline}
 @media (min-width:900px){.portada .ap-hero{display:flex}}
 .portada .ap-flechas,#webs .ap-flechas{display:flex}
 @media (hover:none){.portada .ap-flechas,#webs .ap-flechas{display:none}}
+
+/* Contacto por Discord en la sección Webs */
+.web-medida .discord-dm{display:flex;align-items:center;gap:12px;margin-top:6px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08)}
+.web-medida .discord-dm svg{width:28px;height:28px;color:#8b95ff;flex:none}
+.web-medida .discord-dm span{display:grid;line-height:1.2;margin-right:auto}
+.web-medida .discord-dm small{color:#c7c7cc;font-size:.8rem}
+.web-medida .discord-dm b{color:#fff;font-size:1.15rem}
+.web-medida p+p{margin-top:10px}
