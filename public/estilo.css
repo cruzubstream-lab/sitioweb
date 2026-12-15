@@ -290,3 +290,14 @@ footer a:hover{text-decoration:underline}
 .web-aviso div{display:grid;gap:4px}
 .web-aviso b{font-size:1.05rem;color:#3d2b00}
 .web-aviso span{font-size:.98rem;line-height:1.45;color:#5c4100}
+
+/* ---------- Sección Bots ---------- */
+#bots .cabecera{max-width:52em}
+.bot-promo{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:clamp(24px,5vw,56px);align-items:center;margin-top:44px}
+.bot-promo video{width:100%;aspect-ratio:9/16;border-radius:28px;background:#0b1630;box-shadow:0 20px 50px rgba(11,22,48,.35);display:block}
+.bot-promo p{font-size:1.1rem;line-height:1.5;color:var(--tenue);margin-top:14px}
+.bot-promo p a{color:var(--enlace)}
+.bot-lista{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.bot-lista li{position:relative;padding-left:30px;font-weight:600}
+.bot-lista li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:#30d158 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+@media (max-width:720px){.bot-promo{grid-template-columns:1fr}.bot-promo video{max-width:280px;margin:0 auto}}
