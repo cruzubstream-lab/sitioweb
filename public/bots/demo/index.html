@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de bots · Hyro Studios</title>
+<meta name="description" content="Prueba cómo funciona un bot para WhatsApp, Gmail, Instagram, TikTok, Messenger o Discord. Demo de Hyro Studios.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--txt:#1d1d1f;--tenue:#6e6e73;--fondo:#f5f5f7;--azul:#0071e3}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;background:var(--fondo);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.barra{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.85);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #d2d2d7}
+.barra-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.marca{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;letter-spacing:-.02em}
+.marca svg{width:24px;height:24px}
+.esp{flex:1}
+.idiomas{display:flex;gap:4px;background:#e8e8ed;border-radius:999px;padding:3px}
+.idiomas button{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--tenue)}
+.idiomas button[aria-pressed=true]{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cta-top{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--txt);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;border:0;background:#fff;padding:9px 15px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.tabs button[aria-selected=true]{background:var(--txt);color:#fff}
+.zona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;margin-top:26px;align-items:start}
+.info small{display:block;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--tenue)}
+.info h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.06;letter-spacing:-.035em;margin:6px 0 14px}
+.info p{font-size:1.08rem;line-height:1.5;color:#424245}
+.aviso{margin-top:18px;padding:14px 16px;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 1px #f5d48a;color:#5c4100;font-size:.95rem;line-height:1.45}
+.aviso b{color:#3d2b00}
+.prueba{margin-top:22px}
+.prueba h2{font-size:1rem;margin-bottom:10px}
+.prueba ul{list-style:none;display:grid;gap:8px}
+.prueba li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;color:#424245}
+.prueba li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#30d158;margin-top:.5em}
+.fin{margin-top:26px;padding:22px;border-radius:22px;background:#1d1d1f;color:#f5f5f7}
+.fin b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.fin p{color:#c7c7cc;font-size:.98rem;margin:6px 0 14px}
+.fin a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:#fff;color:#1d1d1f;text-decoration:none;font-weight:600}
+/* Teléfono */
+.tel{position:sticky;top:74px;height:min(720px,calc(100vh - 100px));min-height:520px;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 10px #1d1d1f,0 30px 70px rgba(0,0,0,.25);background:#fff}
+.t-top{display:flex;align-items:center;gap:12px;padding:16px 18px;flex:none}
+.t-top .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:18px}
+.t-top b{display:block;font-size:1rem;line-height:1.2}
+.t-top small{font-size:.8rem;opacity:.75}
+.t-top .rein{margin-left:auto;border:0;background:rgba(127,127,127,.18);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:84%;padding:9px 13px;border-radius:18px;font-size:.96rem;line-height:1.4;white-space:pre-line;word-wrap:break-word;animation:entra .25s ease}
+.m.yo{align-self:flex-end}
+.m.bot{align-self:flex-start}
+.m .tag{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;margin-bottom:3px;opacity:.75;white-space:normal}
+.sis{align-self:center;font-size:.78rem;opacity:.6;text-align:center;padding:2px 10px}
+.escribe{align-self:flex-start;display:flex;gap:5px;padding:13px 15px;border-radius:18px}
+.escribe i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45;animation:pulso 1s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+@keyframes pulso{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%;animation:entra .25s ease}
+.btns button{border:1.5px solid;background:transparent;border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:600;cursor:pointer}
+.sug{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none}
+.sug::-webkit-scrollbar{display:none}
+.sug button{flex:none;border:0;border-radius:999px;padding:7px 12px;font-size:.84rem;cursor:pointer;background:rgba(127,127,127,.14)}
+.entrada{flex:none;display:flex;gap:8px;padding:10px 12px 14px}
+.entrada input{flex:1;min-width:0;border:0;border-radius:999px;padding:11px 16px;font-size:16px;outline:none}
+.entrada button{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff}
+.entrada button svg{width:20px;height:20px}
+/* Tarjetas especiales */
+.card{border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.4;animation:entra .25s ease;white-space:pre-line}
+.prod{display:flex;gap:10px;align-items:center}
+.prod span:first-child{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:#1d1d1f;flex:none}
+.correo{border:1px solid #e3e3e3;border-radius:14px;padding:12px 14px;background:#fff;animation:entra .25s ease;font-size:.9rem;line-height:1.45}
+.correo .de{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:#5f6368}
+.correo .asunto{font-weight:700;margin:4px 0}
+.correo .eti{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
+.correo .cuerpo{white-space:pre-line;color:#202124}
+.coment{animation:entra .25s ease;font-size:.92rem}
+.coment .u{font-size:.78rem;opacity:.6}
+.coment .resp{margin:6px 0 0 16px;padding:8px 12px;border-radius:12px}
+.dmsg{display:flex;gap:10px;animation:entra .25s ease;font-size:.93rem;line-height:1.4}
+.dmsg .dav{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;color:#fff;font-weight:700}
+.dmsg .nom{font-weight:600}
+.dmsg .botl{font-size:.62rem;background:#5865f2;color:#fff;padding:1px 4px;border-radius:3px;font-weight:700;margin-left:4px;vertical-align:2px}
+.embed{margin-top:6px;padding:10px 12px;border-left:4px solid;border-radius:5px;background:#2b2d31;white-space:pre-line}
+.embed b{color:#fff}
+@media (max-width:860px){.zona{grid-template-columns:1fr;gap:28px}.tel{position:relative;top:0;height:640px;border-radius:32px;box-shadow:0 0 0 8px #1d1d1f,0 20px 50px rgba(0,0,0,.2);margin:0 8px}.info{order:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="/#bots"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1a9fe0" d="M7 1h2v1h2v1h1v2h1v6h-1v2h-1v1H9v1H7v-1H5v-1H4v-2H3V5h1V3h1V2h2z"/><path fill="#0f5fa8" d="M4 9h8v2h-1v2H9v1H7v-1H5v-2H4z"/><path fill="#0b1630" d="M5 5h2v5h2V5h2v7H9v-1H7v1H5z"/><path fill="#fff" opacity=".7" d="M7 2h2v1H7zM5 3h1v1H5z"/></svg><span><b>Hyro</b>Studios</span></a>
+  <span class="esp"></span>
+  <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button></div>
+  <a class="cta-top" id="cta-top" href="/#bots-contacto"></a>
+</div></header>
+<main>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="zona">
+    <section class="info">
+      <small id="i-plat"></small>
+      <h1 id="i-tit"></h1>
+      <p id="i-desc"></p>
+      <div class="aviso" id="i-aviso"></div>
+      <div class="prueba"><h2 id="i-prueba"></h2><ul id="i-lista"></ul></div>
+      <div class="fin"><b id="f-t"></b><p id="f-p"></p><a id="f-a" href="/#bots-contacto"></a></div>
+    </section>
+    <section class="tel" id="tel" aria-live="polite">
+      <div class="t-top" id="t-top"></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="sug" id="sug"></div>
+      <form class="entrada" id="form"><input id="inp" autocomplete="off" enterkeyhint="send"><button type="submit" id="env"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button></form>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+/* ---------- Textos de la página ---------- */
+var UI = {
+  es:{cta:"Quiero un bot",aviso:"<b>Esto es una demo.</b> El negocio, los precios y los datos son ficticios, y el bot responde con respuestas de ejemplo. El tuyo lo configuramos a tu medida: qué responde, con qué tono, en qué idioma y en qué apps.",prueba:"Prueba a escribirle:",ft:"¿Te gustó? Hacemos el tuyo.",fp:"Escríbenos a contact@info.hyrostudios.com o por mensaje privado en Discord a cruzub.",fa:"Pedir mi bot",ph:"Escribe un mensaje…",rein:"Reiniciar",env:"Enviar",nope:"No entendí bien 🤔 Prueba con una de estas opciones:",demo:"Demo · bot de ejemplo",title:"Demo de bots"},
+  en:{cta:"I want a bot",aviso:"<b>This is a demo.</b> The business, prices and details are made up, and the bot replies with sample answers. We set yours up your way: what it says, in what tone, in which language and on which apps.",prueba:"Try writing to it:",ft:"Like it? We'll build yours.",fp:"Email us at contact@info.hyrostudios.com or send a direct message on Discord to cruzub.",fa:"Get my bot",ph:"Type a message…",rein:"Restart",env:"Send",nope:"I didn't quite get that 🤔 Try one of these:",demo:"Demo · sample bot",title:"Bot demos"},
+  pt:{cta:"Quero um bot",aviso:"<b>Isto é uma demo.</b> O negócio, os preços e os dados são fictícios, e o bot responde com respostas de exemplo. O seu nós configuramos sob medida: o que responde, com que tom, em que idioma e em quais apps.",prueba:"Experimente escrever:",ft:"Gostou? Fazemos o seu.",fp:"Mande um e-mail para contact@info.hyrostudios.com ou uma mensagem privada no Discord para cruzub.",fa:"Pedir meu bot",ph:"Escreva uma mensagem…",rein:"Reiniciar",env:"Enviar",nope:"Não entendi bem 🤔 Tente uma destas opções:",demo:"Demo · bot de exemplo",title:"Demos de bots"}
+};
+
+/* ---------- Bots ----------
+   Cada intención: k = palabras clave (sin acentos, en los 3 idiomas), r = respuesta por idioma, b = botones (texto que se envía). */
+var BOTS = {
+whatsapp:{
+  ico:"💬",color:"#25d366",
+  plat:{es:"WhatsApp",en:"WhatsApp",pt:"WhatsApp"},
+  tit:{es:"Asistente de citas",en:"Appointment assistant",pt:"Assistente de agendamento"},
+  desc:{es:"Contesta precios y horarios, agenda citas y manda recordatorios por WhatsApp, a cualquier hora.",en:"Answers prices and hours, books appointments and sends reminders on WhatsApp, any time of day.",pt:"Responde preços e horários, agenda horários e envia lembretes pelo WhatsApp, a qualquer hora."},
+  neg:"Pétalo Nail Studio",av:"P",avc:"#d9466f",
+  sub:{es:"Asistente automático · en línea",en:"Automated assistant · online",pt:"Assistente automático · online"},
+  tema:{top:"background:#0b6e5f;color:#fff",fondo:"#efeae2",yo:"background:#d9fdd3",bot:"background:#fff",tag:"#0b6e5f",btn:"#0b6e5f",inp:"#fff",env:"#0b6e5f",barra:"#f0f2f5"},
+  hola:{es:"¡Hola! 👋 Soy el asistente de Pétalo Nail Studio. ¿Quieres ver precios, agendar una cita o saber dónde estamos?",en:"Hi! 👋 I'm Pétalo Nail Studio's assistant. Want to see prices, book an appointment or find our location?",pt:"Oi! 👋 Sou o assistente do Pétalo Nail Studio. Quer ver os preços, agendar um horário ou saber onde estamos?"},
+  holaB:{es:["Precios","Agendar cita","Ubicación"],en:["Prices","Book appointment","Location"],pt:["Preços","Agendar horário","Localização"]},
+  sug:{es:["¿Cuánto cuesta el gel?","Quiero una cita","¿Aceptan Zelle?","¿Dónde están?"],en:["How much is gel?","I want an appointment","Do you take Zelle?","Where are you?"],pt:["Quanto custa o gel?","Quero um horário","Aceitam Zelle?","Onde vocês ficam?"]},
+  intents:[
+   {k:["precio","cuesta","cuanto","costo","price","cost","how much","preco","quanto","valor","gel","acrilic","pedicure","manicure"],
+    r:{es:"💅 Nuestros precios:\n• Manicure clásico: $20\n• Uñas de gel: desde $35\n• Acrílicas: desde $45\n• Pedicure spa: $40\n¿Quieres agendar una cita?",en:"💅 Our prices:\n• Classic manicure: $20\n• Gel nails: from $35\n• Acrylics: from $45\n• Spa pedicure: $40\nWould you like to book?",pt:"💅 Nossos preços:\n• Manicure clássica: $20\n• Unhas em gel: a partir de $35\n• Acrílicas: a partir de $45\n• Pedicure spa: $40\nQuer agendar um horário?"},
+    b:{es:["Agendar cita"],en:["Book appointment"],pt:["Agendar horário"]}},
+   {k:["cambiar","cancel","change","mudar","reprogram","reschedul"],
+    r:{es:"Claro, sin problema. ¿Para qué horario la cambio?",en:"Sure, no problem. What time should I move it to?",pt:"Claro, sem problema. Para qual horário eu mudo?"},
+    b:{es:["10:00 am","1:00 pm","3:30 pm"],en:["10:00 am","1:00 pm","3:30 pm"],pt:["10:00","13:00","15:30"]}},
+   {k:["cita","agendar","reserv","turno","horario disponible","appointment","book","schedule","opening","horario","agenda","marcar"],
+    r:{es:"📅 Tengo estos horarios disponibles mañana:",en:"📅 Here are tomorrow's open slots:",pt:"📅 Tenho estes horários livres amanhã:"},
+    b:{es:["10:00 am","1:00 pm","3:30 pm"],en:["10:00 am","1:00 pm","3:30 pm"],pt:["10:00","13:00","15:30"]}},
+   {k:["10:00","1:00","3:30","13:00","15:30","10 am","1 pm"],
+    r:{es:"¡Listo! ✅ Tu cita quedó para mañana a las {x}.\nTe mando un recordatorio 1 hora antes. Si necesitas cambiarla, solo escríbeme «cambiar cita».",en:"Done! ✅ You're booked for tomorrow at {x}.\nI'll send you a reminder 1 hour before. To change it, just type “change appointment”.",pt:"Pronto! ✅ Seu horário ficou para amanhã às {x}.\nVou te mandar um lembrete 1 hora antes. Para mudar, é só escrever “mudar horário”."},cap:true},
+   {k:["donde","ubicacion","direccion","where","location","address","onde","localiza","endereco"],
+    r:{es:"📍 Estamos en 1420 Bloom Ave, Suite 3 (ejemplo). Hay estacionamiento gratis enfrente.\n🕘 Lunes a sábado, 9 am – 7 pm.",en:"📍 We're at 1420 Bloom Ave, Suite 3 (sample). Free parking out front.\n🕘 Monday to Saturday, 9 am – 7 pm.",pt:"📍 Ficamos na 1420 Bloom Ave, Suite 3 (exemplo). Estacionamento grátis na frente.\n🕘 Segunda a sábado, 9h – 19h."}},
+   {k:["zelle","venmo","cash","pago","pagar","tarjeta","pay","card","pagamento","cartao"],
+    r:{es:"💵 Aceptamos Zelle, Venmo, Cash App, tarjeta y efectivo. Para citas a domicilio pedimos un depósito de $10.",en:"💵 We take Zelle, Venmo, Cash App, card and cash. For home visits we ask for a $10 deposit.",pt:"💵 Aceitamos Zelle, Venmo, Cash App, cartão e dinheiro. Para atendimento em casa pedimos um sinal de $10."}},
+   {k:["persona","humano","hablar con","human","person","someone","atendente","pessoa"],
+    r:{es:"Te paso con Valeria 🙋‍♀️ Te responde en cuanto se desocupe (normalmente en menos de 15 minutos).",en:"Passing you to Valeria 🙋‍♀️ She'll reply as soon as she's free (usually within 15 minutes).",pt:"Vou te passar para a Valeria 🙋‍♀️ Ela responde assim que puder (normalmente em menos de 15 minutos)."}},
+   {k:["hola","buenas","hi","hello","hey","oi","ola","bom dia"],r:"hola"},
+   {k:["gracias","thank","obrigad","valeu"],r:{es:"¡Con gusto! 💖 Te esperamos.",en:"You're welcome! 💖 See you soon.",pt:"Por nada! 💖 Te esperamos."}}
+  ],
+  prueba:{es:["Pregunta por los precios","Agenda una cita y elige un horario","Pregunta si aceptan Zelle","Pide hablar con una persona"],en:["Ask about prices","Book an appointment and pick a time","Ask whether they take Zelle","Ask to talk to a person"],pt:["Pergunte os preços","Agende um horário e escolha a hora","Pergunte se aceitam Zelle","Peça para falar com uma pessoa"]}
+},
+gmail:{
+  ico:"✉️",color:"#ea4335",modo:"correo",
+  plat:{es:"Gmail",en:"Gmail",pt:"Gmail"},
+  tit:{es:"Correo en orden",en:"Inbox in order",pt:"E-mail organizado"},
+  desc:{es:"Lee cada correo que llega, le pone una etiqueta, responde las preguntas de siempre y te avisa cuando algo es urgente.",en:"Reads every incoming email, labels it, answers the usual questions and alerts you when something is urgent.",pt:"Lê cada e-mail que chega, coloca um marcador, responde as perguntas de sempre e avisa quando algo é urgente."},
+  neg:"Forja Construcciones",av:"✉",avc:"#ea4335",
+  sub:{es:"Bandeja de entrada · bot de correo",en:"Inbox · email bot",pt:"Caixa de entrada · bot de e-mail"},
+  tema:{top:"background:#fff;color:#202124;border-bottom:1px solid #eee",fondo:"#f6f8fc",yo:"",bot:"",tag:"#1a73e8",btn:"#1a73e8",inp:"#fff",env:"#1a73e8",barra:"#f6f8fc"},
+  hola:{es:"Escríbele un correo a Forja Construcciones como si fueras un cliente. El bot lo etiqueta y responde al instante.",en:"Write an email to Forja Construcciones as if you were a customer. The bot labels it and replies instantly.",pt:"Escreva um e-mail para a Forja Construcciones como se fosse um cliente. O bot coloca um marcador e responde na hora."},
+  sug:{es:["Quiero cotizar una remodelación de cocina","¿Trabajan los sábados?","Urgente: tengo una fuga de agua","Les mando la factura de materiales"],en:["I'd like a quote for a kitchen remodel","Do you work on Saturdays?","Urgent: I have a water leak","Sending you the materials invoice"],pt:["Quero um orçamento para reformar a cozinha","Vocês trabalham aos sábados?","Urgente: estou com um vazamento de água","Envio a nota fiscal dos materiais"]},
+  intents:[
+   {k:["urgent","fuga","emergencia","leak","emergency","vazamento","emergencia","urgente"],eti:{es:["Urgente","#d93025"],en:["Urgent","#d93025"],pt:["Urgente","#d93025"]},
+    r:{es:"Recibimos tu mensaje y ya avisamos al equipo de guardia 🚨. Te llamamos en menos de 30 minutos. Si es peligroso, cierra la llave de paso principal.",en:"We got your message and alerted the on-call team 🚨. We'll call you within 30 minutes. If it's dangerous, shut off the main water valve.",pt:"Recebemos sua mensagem e já avisamos a equipe de plantão 🚨. Ligamos em menos de 30 minutos. Se for perigoso, feche o registro geral."},
+    aviso:{es:"📲 El bot te mandó una alerta al celular: «Correo urgente de un cliente».",en:"📲 The bot sent an alert to your phone: “Urgent email from a customer”.",pt:"📲 O bot mandou um alerta para o seu celular: “E-mail urgente de um cliente”."}},
+   {k:["cotiz","presupuesto","estimado","remodel","quote","estimate","orcamento","reforma","precio","price","preco"],eti:{es:["Cotizaciones","#1a73e8"],en:["Quotes","#1a73e8"],pt:["Orçamentos","#1a73e8"]},
+    r:{es:"¡Gracias por escribir! Nuestros proyectos de cocina empiezan en $85 por pie cuadrado (ejemplo). Para darte un estimado exacto visitamos tu casa sin costo. ¿Te funciona el martes a las 10 am o el jueves a las 4 pm?",en:"Thanks for reaching out! Our kitchen projects start at $85 per square foot (sample). For an exact estimate we visit your home at no cost. Does Tuesday at 10 am or Thursday at 4 pm work for you?",pt:"Obrigado pelo contato! Nossos projetos de cozinha começam em $85 por pé quadrado (exemplo). Para um orçamento exato visitamos sua casa sem custo. Terça às 10h ou quinta às 16h funciona para você?"}},
+   {k:["factura","invoice","recibo","receipt","nota fiscal","boleto","pago","payment","pagamento"],eti:{es:["Facturas","#e37400"],en:["Invoices","#e37400"],pt:["Notas fiscais","#e37400"]},
+    r:null,aviso:{es:"🗂️ El bot archivó este correo en «Facturas» y lo agregó a tu lista de pagos. No hacía falta responder.",en:"🗂️ The bot filed this email under “Invoices” and added it to your payments list. No reply needed.",pt:"🗂️ O bot arquivou este e-mail em “Notas fiscais” e o adicionou à sua lista de pagamentos. Não precisava responder."}},
+   {k:["sabado","domingo","horario","abren","hours","open","saturday","sunday","sabado","funciona","atendem"],eti:{es:["Preguntas","#188038"],en:["Questions","#188038"],pt:["Perguntas","#188038"]},
+    r:{es:"¡Hola! Trabajamos de lunes a viernes de 7 am a 5 pm y los sábados de 8 am a 1 pm. Los domingos solo emergencias.",en:"Hi! We work Monday to Friday, 7 am – 5 pm, and Saturdays 8 am – 1 pm. Sundays are emergencies only.",pt:"Olá! Trabalhamos de segunda a sexta, das 7h às 17h, e aos sábados das 8h às 13h. Domingo só emergências."}}
+  ],
+  defecto:{eti:{es:["Clientes","#8430ce"],en:["Customers","#8430ce"],pt:["Clientes","#8430ce"]},r:{es:"¡Gracias por escribir a Forja Construcciones! Recibimos tu correo y una persona del equipo te responde hoy mismo.",en:"Thanks for writing to Forja Construcciones! We got your email and someone from the team will reply today.",pt:"Obrigado por escrever para a Forja Construcciones! Recebemos seu e-mail e alguém da equipe responde ainda hoje."}},
+  prueba:{es:["Pide una cotización","Pregunta el horario","Escribe algo urgente, como una fuga","Manda una factura"],en:["Ask for a quote","Ask about their hours","Write something urgent, like a leak","Send an invoice"],pt:["Peça um orçamento","Pergunte o horário","Escreva algo urgente, como um vazamento","Envie uma nota fiscal"]}
+},
+instagram:{
+  ico:"📷",color:"linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)",
+  plat:{es:"Instagram",en:"Instagram",pt:"Instagram"},
+  tit:{es:"Ventas por DM",en:"Sales by DM",pt:"Vendas por DM"},
+  desc:{es:"Responde mensajes directos y comentarios con el precio, la disponibilidad y el link de compra, para que no pierdas ninguna venta.",en:"Replies to DMs and comments with the price, availability and purchase link, so you never miss a sale.",pt:"Responde mensagens diretas e comentários com o preço, a disponibilidade e o link de compra, para você não perder nenhuma venda."},
+  neg:"orbe.store",av:"O",avc:"linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)",
+  sub:{es:"Mensajes directos · bot",en:"Direct messages · bot",pt:"Mensagens diretas · bot"},
+  tema:{top:"background:#fff;color:#000;border-bottom:1px solid #efefef",fondo:"#fff",yo:"background:#3797f0;color:#fff",bot:"background:#efefef",tag:"#c1358f",btn:"#c1358f",inp:"#efefef",env:"#3797f0",barra:"#fff"},
+  hola:{es:"¡Hola! 👋 Gracias por escribir a Orbe. Pregúntame por cualquier producto: precio, colores, envío o pagos.",en:"Hi! 👋 Thanks for messaging Orbe. Ask me about any product: price, colors, shipping or payments.",pt:"Oi! 👋 Obrigado por falar com a Orbe. Pergunte sobre qualquer produto: preço, cores, frete ou pagamento."},
+  holaB:{es:["Audífonos","Reloj","Envíos"],en:["Earbuds","Watch","Shipping"],pt:["Fones","Relógio","Frete"]},
+  sug:{es:["precio de los audífonos? 😍","¿Hay en blanco?","¿Cuánto tarda el envío?","¿Puedo pagar en partes?"],en:["price of the earbuds? 😍","Do you have white?","How long is shipping?","Can I pay in installments?"],pt:["preço dos fones? 😍","Tem em branco?","Quanto tempo demora o frete?","Posso parcelar?"]},
+  intents:[
+   {k:["audifono","earbud","headphone","fone","pods","audio"],r:{es:"🎧 Orbe Pods: $89 o 4 pagos de $22.25 sin intereses.\nCancelación de ruido y 30 h de batería. ¡Quedan pocas!",en:"🎧 Orbe Pods: $89 or 4 interest-free payments of $22.25.\nNoise canceling and 30 h battery. Only a few left!",pt:"🎧 Orbe Pods: $89 ou 4x de $22,25 sem juros.\nCancelamento de ruído e 30 h de bateria. Restam poucos!"},prod:["🎧","Orbe Pods","orbe.store/pods"]},
+   {k:["reloj","watch","relogio","smartwatch"],r:{es:"⌚ Orbe Watch: $149. Mide pasos, ritmo cardiaco y sueño. Correa incluida en 3 colores.",en:"⌚ Orbe Watch: $149. Tracks steps, heart rate and sleep. Strap included in 3 colors.",pt:"⌚ Orbe Watch: $149. Mede passos, batimentos e sono. Pulseira inclusa em 3 cores."},prod:["⌚","Orbe Watch","orbe.store/watch"]},
+   {k:["blanco","negro","color","white","black","colour","branco","preto","cor"],r:{es:"Tenemos negro, blanco y azul noche 🖤🤍💙 Los tres están disponibles.",en:"We have black, white and midnight blue 🖤🤍💙 All three are in stock.",pt:"Temos preto, branco e azul-noite 🖤🤍💙 Os três estão disponíveis."}},
+   {k:["envio","entrega","shipping","deliver","ship","frete","entrega","chega"],r:{es:"📦 Envío gratis en compras de más de $50. Llega en 2 a 4 días hábiles a todo EE. UU.",en:"📦 Free shipping on orders over $50. Arrives in 2–4 business days anywhere in the US.",pt:"📦 Frete grátis acima de $50. Chega em 2 a 4 dias úteis em todos os EUA."}},
+   {k:["parte","cuota","plazo","installment","afterpay","klarna","parcel","pay later","pagos"],r:{es:"💳 Sí, puedes pagar en 4 pagos sin intereses con Afterpay o Klarna al finalizar la compra.",en:"💳 Yes, you can pay in 4 interest-free payments with Afterpay or Klarna at checkout.",pt:"💳 Sim, você pode pagar em 4x sem juros com Afterpay ou Klarna na finalização da compra."}},
+   {k:["precio","cuanto","price","how much","cost","preco","quanto"],r:{es:"¿De qué producto quieres saber el precio? 👇",en:"Which product would you like the price for? 👇",pt:"De qual produto você quer saber o preço? 👇"},b:{es:["Audífonos","Reloj"],en:["Earbuds","Watch"],pt:["Fones","Relógio"]}},
+   {k:["comprar","link","buy","quiero","want","order","pedido","comprar"],r:{es:"¡Genial! Aquí tienes el link directo para comprar 👇",en:"Awesome! Here's the direct link to buy 👇",pt:"Ótimo! Aqui está o link direto para comprar 👇"},prod:["🛒","Orbe Store","orbe.store"]},
+   {k:["hola","hi","hello","hey","oi","ola"],r:"hola"},
+   {k:["gracias","thank","obrigad","valeu"],r:{es:"¡A ti! 💜 Cualquier cosa aquí estoy.",en:"Thank you! 💜 I'm here if you need anything.",pt:"Eu que agradeço! 💜 Qualquer coisa estou aqui."}}
+  ],
+  prueba:{es:["Pregunta el precio de los audífonos","Pregunta por los colores","Pregunta por el envío","Pide el link para comprar"],en:["Ask for the earbuds' price","Ask about colors","Ask about shipping","Ask for the purchase link"],pt:["Pergunte o preço dos fones","Pergunte as cores","Pergunte sobre o frete","Peça o link de compra"]}
+},
+tiktok:{
+  ico:"🎵",color:"#121214",modo:"comentario",
+  plat:{es:"TikTok",en:"TikTok",pt:"TikTok"},
+  tit:{es:"Comentarios con palabra clave",en:"Keyword comments",pt:"Comentários com palavra-chave"},
+  desc:{es:"Cuando alguien comenta una palabra clave como «INFO» en tu video, el bot le responde con tu promoción. Tú eliges las palabras y las respuestas.",en:"When someone comments a keyword like “INFO” on your video, the bot replies with your promo. You choose the words and the replies.",pt:"Quando alguém comenta uma palavra-chave como “INFO” no seu vídeo, o bot responde com a sua promoção. Você escolhe as palavras e as respostas."},
+  neg:"@pulso.gym",av:"P",avc:"#d7ff3a",avt:"#0b0b0b",
+  sub:{es:"Comentarios del video · bot activo",en:"Video comments · bot on",pt:"Comentários do vídeo · bot ativo"},
+  tema:{top:"background:#121214;color:#fff;border-bottom:1px solid #2a2a2e",fondo:"#121214",fondoTxt:"#fff",yo:"",bot:"background:#25f4ee1f;border:1px solid #25f4ee55",tag:"#25f4ee",btn:"#25f4ee",inp:"#2a2a2e",env:"#fe2c55",barra:"#121214"},
+  hola:{es:"Comenta en el video de @pulso.gym. Las palabras clave de esta demo son INFO, PRECIO y HORARIO.",en:"Comment on @pulso.gym's video. The keywords in this demo are INFO, PRICE and HOURS.",pt:"Comente no vídeo do @pulso.gym. As palavras-chave desta demo são INFO, PREÇO e HORÁRIO."},
+  sug:{es:["INFO 🙋","¿precio de la membresía?","horario?","qué buen video 🔥"],en:["INFO 🙋","membership price?","hours?","great video 🔥"],pt:["INFO 🙋","preço da mensalidade?","horário?","que vídeo bom 🔥"]},
+  intents:[
+   {k:["info"],r:{es:"¡Te mandamos la promo por mensaje! 💪 Primer mes a $19.",en:"We sent you the promo by DM! 💪 First month for $19.",pt:"Mandamos a promoção por mensagem! 💪 Primeiro mês por $19."},dm:{es:"📩 Mensaje enviado: «¡Hola! Aquí tienes tu pase: primer mes a $19 y clase de prueba gratis. Reserva en pulso.gym/promo»",en:"📩 DM sent: “Hi! Here's your pass: first month for $19 and a free trial class. Book at pulso.gym/promo”",pt:"📩 Mensagem enviada: “Oi! Aqui está seu passe: primeiro mês por $19 e aula experimental grátis. Reserve em pulso.gym/promo”"}},
+   {k:["precio","membresia","cuanto","price","membership","cost","preco","mensalidade","plano"],r:{es:"Membresía mensual sin contrato desde $29 🏋️ Escribe INFO y te mandamos el primer mes a $19.",en:"Month-to-month membership from $29 🏋️ Comment INFO and we'll send you the first month for $19.",pt:"Plano mensal sem fidelidade a partir de $29 🏋️ Comente INFO e mandamos o primeiro mês por $19."}},
+   {k:["horario","hora","abren","hours","open","schedule","horario","funciona"],r:{es:"Abrimos 24/7 para miembros ⏰ Clases grupales de 6 am a 9 pm.",en:"Open 24/7 for members ⏰ Group classes from 6 am to 9 pm.",pt:"Abrimos 24/7 para membros ⏰ Aulas em grupo das 6h às 21h."}}
+  ],
+  sinResp:{es:"El bot no responde a este comentario porque no tiene una palabra clave. Así no llena tu video de respuestas.",en:"The bot doesn't reply to this comment because it has no keyword. That way it doesn't flood your video with replies.",pt:"O bot não responde a este comentário porque ele não tem palavra-chave. Assim ele não enche o seu vídeo de respostas."},
+  prueba:{es:["Comenta INFO","Pregunta el precio","Pregunta el horario","Escribe un comentario normal y mira que no responde"],en:["Comment INFO","Ask the price","Ask about hours","Write a normal comment and see that it doesn't reply"],pt:["Comente INFO","Pergunte o preço","Pergunte o horário","Escreva um comentário normal e veja que ele não responde"]}
+},
+messenger:{
+  ico:"👍",color:"#0866ff",
+  plat:{es:"Facebook · Messenger",en:"Facebook · Messenger",pt:"Facebook · Messenger"},
+  tit:{es:"Atención al instante",en:"Instant support",pt:"Atendimento na hora"},
+  desc:{es:"Responde a quien escribe a tu página de Facebook, da opciones con botones, agenda visitas y pasa la conversación a una persona cuando hace falta.",en:"Replies to anyone who messages your Facebook page, offers button options, books visits and hands the chat to a person when needed.",pt:"Responde quem escreve para a sua página do Facebook, oferece opções com botões, agenda visitas e passa a conversa para uma pessoa quando precisa."},
+  neg:"Habita Bienes Raíces",av:"H",avc:"#0e7c74",
+  sub:{es:"Messenger · responde al instante",en:"Messenger · replies instantly",pt:"Messenger · responde na hora"},
+  tema:{top:"background:#fff;color:#050505;border-bottom:1px solid #eee",fondo:"#fff",yo:"background:#0866ff;color:#fff",bot:"background:#f0f2f5",tag:"#0866ff",btn:"#0866ff",inp:"#f0f2f5",env:"#0866ff",barra:"#fff"},
+  hola:{es:"¡Hola! 🏡 Bienvenido a Habita. ¿En qué te ayudo?",en:"Hi! 🏡 Welcome to Habita. How can I help?",pt:"Oi! 🏡 Bem-vindo à Habita. Como posso ajudar?"},
+  holaB:{es:["Ver casas en renta","Agendar una visita","Hablar con un agente"],en:["See rentals","Schedule a visit","Talk to an agent"],pt:["Ver casas para alugar","Agendar uma visita","Falar com um corretor"]},
+  sug:{es:["¿La casa de Oak St sigue disponible?","¿Qué requisitos piden?","¿Aceptan mascotas?","Hablar con un agente"],en:["Is the Oak St house still available?","What are the requirements?","Are pets allowed?","Talk to an agent"],pt:["A casa da Oak St ainda está disponível?","Quais são os requisitos?","Aceitam animais?","Falar com um corretor"]},
+  intents:[
+   {k:["oak","disponible","available","disponivel","sigue"],r:{es:"¡Sí! 🏡 La casa de Oak St sigue disponible:\n• 3 recámaras, 2 baños\n• $2,450 al mes\n• Patio y garaje para 2 autos\n¿Quieres agendar una visita?",en:"Yes! 🏡 The Oak St house is still available:\n• 3 bedrooms, 2 baths\n• $2,450 per month\n• Backyard and 2-car garage\nWould you like to schedule a visit?",pt:"Sim! 🏡 A casa da Oak St ainda está disponível:\n• 3 quartos, 2 banheiros\n• $2.450 por mês\n• Quintal e garagem para 2 carros\nQuer agendar uma visita?"},b:{es:["Sábado 11 am","Domingo 2 pm"],en:["Saturday 11 am","Sunday 2 pm"],pt:["Sábado 11h","Domingo 14h"]}},
+   {k:["renta","casas","rent","rental","alug","see","ver"],r:{es:"Estas son las casas disponibles este mes:\n🏠 Oak St · 3 rec · $2,450\n🏠 Pine Ave · 2 rec · $1,890\n🏢 Lake View Apt · 1 rec · $1,350\n¿Cuál te interesa?",en:"Here are this month's available homes:\n🏠 Oak St · 3 bd · $2,450\n🏠 Pine Ave · 2 bd · $1,890\n🏢 Lake View Apt · 1 bd · $1,350\nWhich one interests you?",pt:"Estas são as casas disponíveis este mês:\n🏠 Oak St · 3 quartos · $2.450\n🏠 Pine Ave · 2 quartos · $1.890\n🏢 Lake View Apt · 1 quarto · $1.350\nQual te interessa?"},b:{es:["Oak St","Pine Ave","Lake View Apt"],en:["Oak St","Pine Ave","Lake View Apt"],pt:["Oak St","Pine Ave","Lake View Apt"]}},
+   {k:["pine","lake"],r:{es:"¡Buena opción! Puedo agendarte una visita para verla. ¿Qué día te queda mejor?",en:"Great choice! I can schedule a visit for you. Which day works best?",pt:"Ótima escolha! Posso agendar uma visita. Qual dia é melhor para você?"},b:{es:["Sábado 11 am","Domingo 2 pm"],en:["Saturday 11 am","Sunday 2 pm"],pt:["Sábado 11h","Domingo 14h"]}},
+   {k:["sabado","domingo","saturday","sunday","11 am","2 pm","11h","14h"],r:{es:"¡Perfecto! ✅ Tu visita quedó para el {x}. Te mando la dirección y un recordatorio el día anterior.",en:"Perfect! ✅ Your visit is set for {x}. I'll send you the address and a reminder the day before.",pt:"Perfeito! ✅ Sua visita ficou para {x}. Vou te mandar o endereço e um lembrete no dia anterior."},cap:true},
+   {k:["visita","agendar","visit","schedule","tour","ver la casa"],r:{es:"¿Qué día te queda mejor para la visita?",en:"Which day works best for the visit?",pt:"Qual dia é melhor para a visita?"},b:{es:["Sábado 11 am","Domingo 2 pm"],en:["Saturday 11 am","Sunday 2 pm"],pt:["Sábado 11h","Domingo 14h"]}},
+   {k:["requisit","requirement","need","documento","credit","credito"],r:{es:"Para rentar pedimos:\n• Identificación\n• Comprobante de ingresos (3 veces la renta)\n• Depósito de un mes\nNo es obligatorio el historial de crédito en todas las casas.",en:"To rent we ask for:\n• ID\n• Proof of income (3× the rent)\n• One month's deposit\nCredit history isn't required for every home.",pt:"Para alugar pedimos:\n• Documento de identidade\n• Comprovante de renda (3× o aluguel)\n• Caução de um mês\nO histórico de crédito não é obrigatório em todas as casas."}},
+   {k:["mascota","perro","gato","pet","dog","cat","animal","cachorro"],r:{es:"🐶 Sí, Oak St y Pine Ave aceptan mascotas con un depósito extra de $300.",en:"🐶 Yes, Oak St and Pine Ave allow pets with an extra $300 deposit.",pt:"🐶 Sim, Oak St e Pine Ave aceitam animais com um depósito extra de $300."}},
+   {k:["agente","persona","humano","agent","person","human","corretor","pessoa"],r:{es:"Te comunico con Daniel, nuestro agente 👨‍💼 Te escribe por aquí en unos minutos.",en:"Connecting you with Daniel, our agent 👨‍💼 He'll message you here in a few minutes.",pt:"Vou te passar para o Daniel, nosso corretor 👨‍💼 Ele te escreve aqui em alguns minutos."}},
+   {k:["hola","hi","hello","hey","oi","ola"],r:"hola"}
+  ],
+  prueba:{es:["Pregunta si la casa de Oak St sigue disponible","Agenda una visita con los botones","Pregunta por los requisitos","Pide hablar con un agente"],en:["Ask if the Oak St house is still available","Schedule a visit with the buttons","Ask about the requirements","Ask to talk to an agent"],pt:["Pergunte se a casa da Oak St ainda está disponível","Agende uma visita pelos botões","Pergunte os requisitos","Peça para falar com um corretor"]}
+},
+discord:{
+  ico:"🎮",color:"#5865f2",modo:"discord",
+  plat:{es:"Discord",en:"Discord",pt:"Discord"},
+  tit:{es:"Tickets y moderación",en:"Tickets and moderation",pt:"Tickets e moderação"},
+  desc:{es:"Para tu servidor de Minecraft o tu comunidad: crea tickets de soporte, da la IP y las reglas, entrega roles y borra el spam.",en:"For your Minecraft server or community: creates support tickets, shares the IP and rules, hands out roles and removes spam.",pt:"Para o seu servidor de Minecraft ou comunidade: cria tickets de suporte, mostra o IP e as regras, entrega cargos e apaga spam."},
+  neg:"# soporte",av:"#",avc:"#1a9fe0",
+  sub:{es:"Tu servidor de Minecraft",en:"Your Minecraft server",pt:"Seu servidor de Minecraft"},
+  tema:{top:"background:#2b2d31;color:#fff",fondo:"#313338",fondoTxt:"#dbdee1",yo:"",bot:"",tag:"#1a9fe0",btn:"#1a9fe0",inp:"#383a40",env:"#5865f2",barra:"#313338"},
+  hola:{es:"Usa un comando como harías en el servidor: /ticket, /ip, /reglas o /rol. También puedes probar a mandar un link de spam.",en:"Use a command like you would on the server: /ticket, /ip, /rules or /role. You can also try sending a spam link.",pt:"Use um comando como faria no servidor: /ticket, /ip, /regras ou /cargo. Você também pode tentar mandar um link de spam."},
+  sug:{es:["/ticket no puedo entrar al servidor","/ip","/reglas","/rol","gana nitro gratis en free-nitro.xyz"],en:["/ticket I can't join the server","/ip","/rules","/role","win free nitro at free-nitro.xyz"],pt:["/ticket não consigo entrar no servidor","/ip","/regras","/cargo","ganhe nitro grátis em free-nitro.xyz"]},
+  intents:[
+   {k:["nitro","free-","gratis.xyz",".xyz","discord.gift","steamcommunity","regalo gratis"],spam:true,r:{es:"🛡️ Mensaje borrado: tenía un link sospechoso. Se avisó a los moderadores.",en:"🛡️ Message deleted: it had a suspicious link. Moderators were notified.",pt:"🛡️ Mensagem apagada: tinha um link suspeito. Os moderadores foram avisados."}},
+   {k:["/ticket","ticket","soporte","ayuda","help","support","ajuda","suporte"],emb:["#1a9fe0",{es:"Ticket #128 creado ✅",en:"Ticket #128 created ✅",pt:"Ticket #128 criado ✅"},{es:"Se abrió el canal #ticket-128 solo para ti y el staff.\nMientras tanto: revisa que uses la versión 1.21.1. Un admin te ayuda en breve.",en:"Channel #ticket-128 was opened just for you and the staff.\nMeanwhile: make sure you're on version 1.21.1. An admin will help you shortly.",pt:"O canal #ticket-128 foi aberto só para você e a equipe.\nEnquanto isso: confira se está na versão 1.21.1. Um admin te ajuda em breve."}],b:{es:["Ya funciona","Llamar a un admin"],en:["It works now","Call an admin"],pt:["Já funciona","Chamar um admin"]}},
+   {k:["/ip","ip","servidor","server","version","version"],emb:["#30d158",{es:"🟢 Servidor en línea",en:"🟢 Server online",pt:"🟢 Servidor online"},{es:"IP: play.tuserver.net (ejemplo)\nVersión: 1.21.1\nJugadores: 42/200",en:"IP: play.yourserver.net (sample)\nVersion: 1.21.1\nPlayers: 42/200",pt:"IP: play.seuservidor.net (exemplo)\nVersão: 1.21.1\nJogadores: 42/200"}]},
+   {k:["/reglas","/rules","/regras","regla","rule","regra"],emb:["#f2b705",{es:"📜 Reglas del servidor",en:"📜 Server rules",pt:"📜 Regras do servidor"},{es:"1. Respeto a todos\n2. Nada de hacks ni x-ray\n3. Sin spam ni publicidad\n4. Los reportes van por /ticket",en:"1. Respect everyone\n2. No hacks or x-ray\n3. No spam or ads\n4. Reports go through /ticket",pt:"1. Respeito a todos\n2. Nada de hacks nem x-ray\n3. Sem spam nem divulgação\n4. Denúncias vão por /ticket"}]},
+   {k:["/rol","/role","/cargo","rol","role","cargo"],r:{es:"Elige tu rol para recibir avisos de lo que te interesa 👇",en:"Pick your role to get notified about what you like 👇",pt:"Escolha seu cargo para receber avisos do que te interessa 👇"},b:{es:["🗡️ PvP","🏗️ Builder","📢 Eventos"],en:["🗡️ PvP","🏗️ Builder","📢 Events"],pt:["🗡️ PvP","🏗️ Builder","📢 Eventos"]}},
+   {k:["pvp","builder","evento","event"],r:{es:"✅ Listo, te di el rol {x}.",en:"✅ Done, you now have the {x} role.",pt:"✅ Pronto, você recebeu o cargo {x}."},cap:true},
+   {k:["ya funciona","it works","ja funciona"],r:{es:"¡Genial! 🎉 Cerré tu ticket #128. ¡Nos vemos en el servidor!",en:"Great! 🎉 I closed ticket #128. See you on the server!",pt:"Ótimo! 🎉 Fechei seu ticket #128. Até mais no servidor!"}},
+   {k:["admin"],r:{es:"🔔 Avisé a @Admin. Te responde en tu ticket en unos minutos.",en:"🔔 I pinged @Admin. They'll reply in your ticket in a few minutes.",pt:"🔔 Avisei o @Admin. Ele responde no seu ticket em alguns minutos."}}
+  ],
+  prueba:{es:["Abre un ticket con /ticket","Pide la IP con /ip","Mira las reglas con /reglas","Manda un link de spam y mira cómo lo borra"],en:["Open a ticket with /ticket","Get the IP with /ip","See the rules with /rules","Send a spam link and watch it get deleted"],pt:["Abra um ticket com /ticket","Peça o IP com /ip","Veja as regras com /regras","Mande um link de spam e veja ele ser apagado"]}
+}
+};
+var ORDEN = ["whatsapp","gmail","instagram","tiktok","messenger","discord"];
+
+/* ---------- Estado ---------- */
+var q = new URLSearchParams(location.search);
+var lang = (q.get("lang")||"").toLowerCase().replace("pt-br","pt");
+if (!UI[lang]) { try { lang = localStorage.getItem("hs_idioma"); } catch(e) { lang = null; } }
+if (!UI[lang]) { var nl = (navigator.language||"es").toLowerCase(); lang = nl.indexOf("pt")===0?"pt":nl.indexOf("en")===0?"en":"es"; }
+var bot = BOTS[q.get("bot")] ? q.get("bot") : "whatsapp";
+var ocupado = false;
+var $ = function(id){ return document.getElementById(id); };
+function t(o){ return o == null ? "" : (typeof o === "string" ? o : (o[lang] != null ? o[lang] : o.es)); }
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function negrita(s){ return esc(s).replace(/\$[\d.,]+(?:\/\w+)?/g,"<b>$&</b>"); }
+
+/* ---------- Pintar página ---------- */
+function pintarPagina(){
+  var B = BOTS[bot], u = UI[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  document.title = t(B.tit) + " · " + u.title + " · Hyro Studios";
+  document.querySelectorAll(".idiomas button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
+  $("cta-top").textContent = u.cta;
+  $("tabs").innerHTML = ORDEN.map(function(k){ var x = BOTS[k]; return '<button type="button" role="tab" data-b="'+k+'" aria-selected="'+(k===bot)+'"><i style="background:'+x.color+'">'+x.ico+'</i>'+esc(t(x.tit))+'</button>'; }).join("");
+  $("i-plat").textContent = t(B.plat) + " · " + u.demo;
+  $("i-tit").textContent = t(B.tit);
+  $("i-desc").textContent = t(B.desc);
+  $("i-aviso").innerHTML = u.aviso;
+  $("i-prueba").textContent = u.prueba;
+  $("i-lista").innerHTML = t(B.prueba).map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("");
+  $("f-t").textContent = u.ft; $("f-p").textContent = u.fp; $("f-a").textContent = u.fa;
+  var T = B.tema, tel = $("tel");
+  tel.style.background = T.fondo; tel.style.color = T.fondoTxt || "#1d1d1f";
+  $("t-top").setAttribute("style", T.top);
+  $("t-top").innerHTML = '<div class="av" style="background:'+B.avc+';color:'+(B.avt||"#fff")+'">'+B.av+'</div><div><b>'+esc(B.neg)+'</b><small>'+esc(t(B.sub))+'</small></div><button type="button" class="rein" id="rein">'+u.rein+'</button>';
+  $("inp").placeholder = u.ph; $("inp").style.background = T.inp; $("inp").style.color = T.fondoTxt || "#1d1d1f";
+  $("env").style.background = T.env; $("env").setAttribute("aria-label", u.env);
+  $("form").style.background = T.barra; $("sug").style.background = T.barra;
+  $("sug").innerHTML = t(B.sug).map(function(x){ return '<button type="button">'+esc(x)+'</button>'; }).join("");
+  var url = new URL(location.href); url.searchParams.set("bot", bot); url.searchParams.set("lang", lang); history.replaceState(null, "", url);
+  reiniciar();
+}
+
+/* ---------- Chat ---------- */
+function bajar(){ var m = $("msgs"); m.scrollTop = m.scrollHeight; }
+function agregar(html){ var d = document.createElement("div"); d.innerHTML = html; var el = d.firstElementChild; $("msgs").appendChild(el); bajar(); return el; }
+function botones(lista){
+  if (!lista || !lista.length) return;
+  var T = BOTS[bot].tema;
+  var el = agregar('<div class="btns">'+lista.map(function(x){ return '<button type="button" style="color:'+T.btn+';border-color:'+T.btn+'">'+esc(x)+'</button>'; }).join("")+'</div>');
+  el.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ el.remove(); enviar(b.textContent); }); });
+}
+function burbujaBot(texto){
+  var B = BOTS[bot], T = B.tema, m = B.modo;
+  if (m === "discord") return agregar('<div class="dmsg"><div class="dav" style="background:#5865f2">🤖</div><div><span class="nom" style="color:#fff">HyroBot</span><span class="botl">BOT</span><div class="txt">'+negrita(texto)+'</div></div></div>');
+  return agregar('<div class="m bot" style="'+T.bot+'"><span class="tag" style="color:'+T.tag+'">🤖 BOT</span>'+negrita(texto)+'</div>');
+}
+function escribiendo(ms, fn){
+  var B = BOTS[bot], T = B.tema;
+  var el = agregar('<div class="escribe" style="'+(T.bot||"background:rgba(127,127,127,.15)")+'"><i></i><i></i><i></i></div>');
+  setTimeout(function(){ el.remove(); fn(); }, ms);
+}
+function reiniciar(){
+  ocupado = false;
+  var B = BOTS[bot];
+  $("msgs").innerHTML = "";
+  if (B.modo === "correo" || B.modo === "comentario" || B.modo === "discord") {
+    agregar('<div class="sis" style="opacity:.75">'+esc(t(B.hola))+'</div>');
+    if (B.modo === "comentario") agregar('<div class="card" style="background:#1f1f23;color:#fff"><b>@pulso.gym</b> · '+esc({es:"Rutina de piernas en 30 segundos 🔥",en:"30-second leg day routine 🔥",pt:"Treino de perna em 30 segundos 🔥"}[lang])+'<div style="opacity:.6;font-size:.8rem;margin-top:4px">❤️ 12.4K · 💬 1,284</div></div>');
+  } else {
+    escribiendo(500, function(){ burbujaBot(t(B.hola)); botones(t(B.holaB)); });
+  }
+}
+function buscar(texto){
+  var n = norm(texto), B = BOTS[bot];
+  for (var i = 0; i < B.intents.length; i++) {
+    var it = B.intents[i];
+    for (var j = 0; j < it.k.length; j++) if (n.indexOf(norm(it.k[j])) >= 0) return it;
+  }
+  return null;
+}
+function enviar(texto){
+  texto = (texto || "").trim(); if (!texto || ocupado) return;
+  var B = BOTS[bot], T = B.tema, it = buscar(texto);
+  ocupado = true;
+  var fin = function(){ ocupado = false; bajar(); };
+  if (B.modo === "correo") {
+    var u = {es:"Tú",en:"You",pt:"Você"}[lang], d = it || B.defecto, e = t(d.eti);
+    var asunto = texto.length > 48 ? texto.slice(0,46) + "…" : texto;
+    var c = agregar('<div class="correo"><div class="de"><span>'+u+' → contacto@forja.example</span><span>'+{es:"ahora",en:"now",pt:"agora"}[lang]+'</span></div><div class="asunto">'+esc(asunto)+'</div><div class="cuerpo">'+esc(texto)+'</div><div class="eti-z" style="margin-top:8px"></div></div>');
+    setTimeout(function(){
+      c.querySelector(".eti-z").innerHTML = '<span class="eti" style="background:'+e[1]+'1f;color:'+e[1]+'">🏷️ '+esc(e[0])+'</span>';
+      setTimeout(function(){
+        if (d.r) agregar('<div class="correo" style="background:#f4f8ff;border-color:#d2e3fc"><div class="de"><span>🤖 Forja Construcciones</span><span>'+{es:"respuesta automática",en:"auto-reply",pt:"resposta automática"}[lang]+'</span></div><div class="asunto">Re: '+esc(asunto)+'</div><div class="cuerpo">'+negrita(t(d.r))+'</div></div>');
+        if (d.aviso) agregar('<div class="sis" style="opacity:.85">'+esc(t(d.aviso))+'</div>');
+        fin();
+      }, 900);
+    }, 700);
+    return;
+  }
+  if (B.modo === "comentario") {
+    var cm = agregar('<div class="coment"><div class="u">'+{es:"tú",en:"you",pt:"você"}[lang]+' · '+{es:"ahora",en:"now",pt:"agora"}[lang]+'</div><div>'+esc(texto)+'</div></div>');
+    setTimeout(function(){
+      if (it) {
+        var r = document.createElement("div"); r.className = "resp"; r.setAttribute("style", T.bot);
+        r.innerHTML = '<span class="tag" style="color:'+T.tag+';display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em">🤖 BOT · @pulso.gym</span>'+negrita(t(it.r));
+        cm.appendChild(r);
+        if (it.dm) agregar('<div class="sis" style="opacity:.85">'+esc(t(it.dm))+'</div>');
+      } else agregar('<div class="sis">'+esc(t(B.sinResp))+'</div>');
+      fin();
+    }, 1100);
+    return;
+  }
+  if (B.modo === "discord") {
+    var dm = agregar('<div class="dmsg"><div class="dav" style="background:#f2b705">S</div><div><span class="nom" style="color:#f2b705">Steve_77</span><div class="txt">'+esc(texto)+'</div></div></div>');
+    if (it && it.spam) {
+      setTimeout(function(){ dm.style.opacity = ".35"; dm.querySelector(".txt").innerHTML = "<s>"+esc(texto)+"</s>"; setTimeout(function(){ dm.remove(); burbujaBot(t(it.r)); fin(); }, 700); }, 600);
+      return;
+    }
+    escribiendo(800, function(){
+      if (!it) { burbujaBot(UI[lang].nope); botones(t(B.sug).slice(0,4)); }
+      else if (it.emb) { var el = burbujaBot(""); el.querySelector(".txt").outerHTML = '<div class="embed" style="border-color:'+it.emb[0]+'"><b>'+esc(t(it.emb[1]))+'</b>\n'+esc(t(it.emb[2]))+'</div>'; botones(t(it.b)); }
+      else { burbujaBot(t(it.r).replace("{x}", texto)); botones(t(it.b)); }
+      fin();
+    });
+    return;
+  }
+  agregar('<div class="m yo" style="'+T.yo+'">'+esc(texto)+'</div>');
+  escribiendo(900, function(){
+    if (!it) { burbujaBot(UI[lang].nope); botones(t(B.sug)); }
+    else {
+      var r = it.r === "hola" ? t(B.hola) : t(it.r).replace("{x}", texto);
+      burbujaBot(r);
+      if (it.prod) agregar('<div class="m bot prod" style="'+T.bot+'"><span>'+it.prod[0]+'</span><span><b>'+esc(it.prod[1])+'</b><br><span style="font-size:.85rem;opacity:.7">'+esc(it.prod[2])+'</span></span></div>');
+      botones(it.r === "hola" ? t(B.holaB) : t(it.b));
+    }
+    fin();
+  });
+}
+
+/* ---------- Eventos ---------- */
+$("form").addEventListener("submit", function(e){ e.preventDefault(); var v = $("inp").value; $("inp").value = ""; enviar(v); });
+$("sug").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) enviar(b.textContent); });
+$("t-top").addEventListener("click", function(e){ if (e.target.closest("#rein")) reiniciar(); });
+$("tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-b]"); if (!b || b.dataset.b === bot) return; bot = b.dataset.b; pintarPagina(); });
+document.querySelectorAll(".idiomas button").forEach(function(b){ b.addEventListener("click", function(){ lang = b.dataset.l; try { localStorage.setItem("hs_idioma", lang); } catch(e) {} pintarPagina(); }); });
+pintarPagina();
+})();
+</script>
+</body>
+</html>
