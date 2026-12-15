@@ -1058,7 +1058,7 @@ footer a{color:var(--tenue)}
     </div>
     <div class="envoltura">
       <div class="bot-promo">
-        <video src="/bots/bots-promo-web.mp4" poster="/bots/bots-promo-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video: un bot de WhatsApp agendando una cita"></video>
+        <video src="/bots/bots-promo-web.mp4" poster="/bots/bots-promo-poster.webp" data-video-idioma autoplay muted loop playsinline preload="metadata" aria-label="Video: un bot de WhatsApp agendando una cita"></video>
         <div>
           <h3 class="ap-seccion" style="margin-top:0"><span class="ap-acento">También en tu web.</span> <span class="ap-gris">Bot + sitio, todo junto.</span></h3>
           <p>Si pides una de nuestras <a href="#webs">webs</a>, podemos incluirle un bot: un chat que contesta a tus clientes dentro del sitio, o botones que los llevan a tu bot de WhatsApp, Instagram o Messenger. Depende de la disponibilidad de bots para lo que necesites; te lo confirmamos antes de empezar.</p>
@@ -2259,6 +2259,19 @@ fetch("/descargas/hyropix.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   });
   /* Video de Bots: sin reproducción automática si el usuario pide menos movimiento */
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".bot-promo video").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  /* Video de Bots en el idioma de la página (español, inglés o portugués) */
+  (function(){
+    var v = document.querySelector("[data-video-idioma]"); if (!v) return;
+    function poner(){
+      var l = (document.documentElement.lang || "es").toLowerCase(), suf = l.indexOf("en") === 0 ? "-en" : l.indexOf("pt") === 0 ? "-pt" : "";
+      var src = "/bots/bots-promo-web" + suf + ".mp4";
+      if (v.getAttribute("src") === src) return;
+      v.setAttribute("poster", "/bots/bots-promo-poster" + suf + ".webp");
+      v.setAttribute("src", src); v.load();
+      if (v.hasAttribute("autoplay")) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    }
+    document.addEventListener("hs:idioma", poner); poner();
+  })();
   /* Demos de Webs: abrir la versión en inglés si la página está en inglés */
   document.querySelectorAll("[data-web-es]").forEach(function(a){
     function poner(){ var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0; a.href = en ? a.dataset.webEn : a.dataset.webEs; }
