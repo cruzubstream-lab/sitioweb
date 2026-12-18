@@ -9,18 +9,26 @@
 <meta property="og:description" content="Make your tree, share the link and get gifts that open on December 25.">
 <meta property="og:image" content="https://hyrostudios.com/merry-christmas/og-navidad.png">
 <meta property="og:url" content="https://hyrostudios.com/merry-christmas/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hyrostudios.com/merry-christmas/">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/merry-christmas/navidad.css?v=1">
+<link rel="stylesheet" href="/merry-christmas/navidad.css?v=2">
 <style>
 .hero{text-align:center;padding-top:6px}
 .hero h1{font-size:clamp(44px,11vw,76px)}
 .hero h1 b{color:var(--red);font-weight:500}
-.hero p{font-size:18px;max-width:520px;margin:12px auto 0;color:var(--soft)}
-.crear{display:flex;gap:10px;flex-wrap:wrap;max-width:520px;margin:26px auto 0}
-.crear input{flex:1 1 220px;min-height:56px;border-radius:999px;padding:0 22px;font-size:17px}
+.hero p{font-size:18px;max-width:540px;margin:12px auto 0;color:var(--soft)}
+.formas{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0;max-width:520px}
+.formas label{position:relative;flex:1 1 120px}
+.formas input{position:absolute;opacity:0;width:1px;height:1px}
+.formas span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid var(--line);font-weight:500;cursor:pointer}
+.formas input:checked+span{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.formas input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.crear{display:flex;gap:10px;flex-wrap:wrap;max-width:520px;margin:12px auto 0}
+.crear input[type=text]{flex:1 1 220px;min-height:56px;border-radius:999px;padding:0 22px;font-size:17px}
 .crear .btn{flex:1 1 180px}
 #err{min-height:1.4em;text-align:center;color:var(--red);margin:10px 0 0}
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:40px 0 0;padding:0;list-style:none}
@@ -37,48 +45,49 @@
 <body>
 <header class="barra">
   <a class="marca" href="/merry-christmas/">Merry <b>Christmas</b></a>
-  <nav><button class="ib" id="lang" type="button" aria-label="Language / Idioma">ES</button><a class="ib" href="/" title="Hyro Studios">Hyro</a></nav>
+  <nav><select class="ib" id="lang" aria-label="Language"></select><a class="ib" href="/" title="Hyro Studios">Hyro</a></nav>
 </header>
 <div class="escena" id="escena"><div class="pista" data-t="hint"></div></div>
 <main>
   <section class="hero">
     <h1 id="titulo">Make your <b>tree</b></h1>
-    <p id="sub">Share the link and your friends leave gifts under it: messages, photos, audio and videos. They all open by themselves on December 25.</p>
-    <form class="crear" id="form">
-      <input type="text" id="nombre" maxlength="40" required autocomplete="off" aria-label="Tree name">
-      <button class="btn rojo" id="go">Make my tree</button>
+    <p data-t="heroP">Share the link and your friends leave gifts under it: messages, photos, audio and videos. They all open by themselves on December 25.</p>
+    <form id="form">
+      <div class="formas" role="radiogroup" id="formas" aria-label="Tree shape"></div>
+      <div class="crear">
+        <input type="text" id="nombre" maxlength="40" required autocomplete="off" data-tp="treeName">
+        <button class="btn rojo" id="go" data-t="makeTree">Make my tree</button>
+      </div>
     </form>
     <p id="err" role="alert"></p>
   </section>
-  <ul class="pasos" id="pasos"></ul>
-  <section id="mios" hidden><h2 id="miosT">Your trees</h2><ul id="miosL"></ul></section>
+  <ul class="pasos">
+    <li><b>1</b><h3 data-t="s1t"></h3><p data-t="s1p"></p></li>
+    <li><b>2</b><h3 data-t="s2t"></h3><p data-t="s2p"></p></li>
+    <li><b>3</b><h3 data-t="s3t"></h3><p data-t="s3p"></p></li>
+  </ul>
+  <section id="mios" hidden><h2 data-t="yourTrees">Your trees</h2><ul id="miosL"></ul></section>
 </main>
-<footer><a href="/">hyrostudios.com</a> · <span id="pie">No account needed to make a tree or leave gifts.</span></footer>
+<footer><a href="/">hyrostudios.com</a> · <span data-t="noAccount"></span></footer>
 
 <script src="/merry-christmas/three.min.js"></script>
-<script src="/merry-christmas/arbol3d.js?v=1"></script>
-<script src="/merry-christmas/navidad.js?v=1"></script>
+<script src="/merry-christmas/arbol3d.js?v=2"></script>
+<script src="/merry-christmas/navidad.js?v=2"></script>
 <script>
 {
-const N = window.Navidad, $ = id => document.getElementById(id);
-const ES = N.lang === "es";
-const L = ES ? {
-  titulo: 'Haz tu <b>árbol</b>', sub: 'Comparte el enlace y tus amigos te dejan regalos debajo: mensajes, fotos, audios y videos. Todos se abren solos el 25 de diciembre.',
-  ph: 'Nombre de tu árbol (ej. El árbol de Ana)', go: 'Crear mi árbol', mios: 'Tus árboles', pie: 'No necesitas cuenta para crear un árbol ni para dejar regalos.',
-  pasos: [['Crea tu árbol', 'Ponle nombre y listo. Lleva luces, esferas y fresas.'], ['Comparte el enlace', 'Mándalo por WhatsApp, Discord o donde quieras.'], ['Se abren el 25', 'Ese día los regalos se abren solos y ves todo lo que te dejaron.']]
-} : {
-  titulo: 'Make your <b>tree</b>', sub: 'Share the link and your friends leave gifts under it: messages, photos, audio and videos. They all open by themselves on December 25.',
-  ph: 'Your tree’s name (e.g. Anna’s tree)', go: 'Make my tree', mios: 'Your trees', pie: 'No account needed to make a tree or leave gifts.',
-  pasos: [['Make your tree', 'Give it a name and you’re done. Lights, ornaments and strawberries included.'], ['Share the link', 'Send it on WhatsApp, Discord or anywhere.'], ['They open on the 25th', 'That day the gifts open by themselves and you see everything people left you.']]
-};
+const N = window.Navidad, t = N.t, $ = id => document.getElementById(id);
 N.traducir();
-$('lang').textContent = ES ? 'EN' : 'ES';
-$('lang').onclick = N.cambiar;
-$('titulo').innerHTML = L.titulo; $('sub').textContent = L.sub; $('nombre').placeholder = L.ph; $('nombre').setAttribute('aria-label', L.ph);
-$('go').textContent = L.go; $('miosT').textContent = L.mios; $('pie').textContent = L.pie;
-$('pasos').innerHTML = L.pasos.map((p, i) => `<li><b>${i + 1}</b><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
+N.selector($('lang'));
+$('titulo').innerHTML = t('heroT');
+$('formas').setAttribute('aria-label', t('shape'));
+$('formas').innerHTML = ['clasico', 'pino', 'espiral'].map((f, i) => `<label><input type="radio" name="forma" value="${f}" ${i ? '' : 'checked'}><span>${t('f_' + f)}</span></label>`).join('');
 
-try { Arbol3D($('escena'), {}).ponerRegalos(['#e0344a', '#d6a649', '#2f5a43', '#e98fa6', '#3d6fb0'].map((c, i) => ({ id: 'd' + i, color: c }))); } catch (_) {}
+let demo = null;
+try {
+  demo = Arbol3D($('escena'), { forma: 'clasico' });
+  demo.ponerRegalos(['#e0344a|estrellas|#f6d36a', '#d6a649|rayas|#ffffff', '#2f5a43|copos|#ffffff', '#e98fa6|lunares|#ffffff', '#3d6fb0|cuadros|#f1efe8'].map((c, i) => ({ id: 'd' + i, color: c })));
+} catch (_) {}
+$('formas').addEventListener('change', e => { if (demo) demo.setForma(e.target.value); });
 
 const mios = N.misArboles();
 if (mios.length) {
@@ -96,11 +105,12 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const nombre = $('nombre').value.trim();
   if (!nombre) return;
+  const forma = document.querySelector('input[name=forma]:checked').value;
   $('go').disabled = true; $('err').textContent = '';
   try {
-    const d = await N.api('/api/navidad/arboles', { method: 'POST', body: JSON.stringify({ nombre }) });
+    const d = await N.api('/api/navidad/arboles', { method: 'POST', body: JSON.stringify({ nombre, forma }) });
     N.guardarArbol({ id: d.id, nombre: d.nombre, clave: d.clave });
-    location.href = '/merry-christmas/t/' + encodeURIComponent(d.id);
+    location.href = '/merry-christmas/t/' + encodeURIComponent(d.id) + '?nuevo=1';
   } catch (err) { $('err').textContent = err.message; $('go').disabled = false; }
 });
 }

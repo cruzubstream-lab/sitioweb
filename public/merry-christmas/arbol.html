@@ -8,11 +8,14 @@
 <meta property="og:title" content="Christmas tree">
 <meta property="og:description" content="Leave a gift under my tree. It opens on December 25.">
 <meta property="og:image" content="https://hyrostudios.com/merry-christmas/og-navidad.png">
+<meta property="og:url" content="https://hyrostudios.com/merry-christmas/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/merry-christmas/navidad.css?v=1">
+<link rel="stylesheet" href="/merry-christmas/navidad.css?v=2">
 <style>
 h1{font-size:clamp(36px,9vw,54px)}
 .meta{margin:6px 0 0}
@@ -57,12 +60,25 @@ h1{font-size:clamp(36px,9vw,54px)}
 .barrap i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 #fErr{color:var(--red);min-height:1.2em;margin:10px 0 0}
 #gv .msg{max-height:none}
+.sub{font-size:14px;font-weight:500;color:var(--soft);margin:12px 0 6px}
+.sw .otro{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.sw .otro input[type=color]{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}
+.sw .otro.activo{outline:3px solid var(--ink);outline-offset:2px}
+.pat{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.pat button{border:2px solid transparent;border-radius:12px;padding:4px;background:transparent;color:var(--ink);font-size:11px;display:grid;gap:3px;justify-items:center;cursor:pointer}
+.pat button[aria-pressed=true]{border-color:var(--ink)}
+.pat canvas{width:56px;height:56px;border-radius:8px;display:block;box-shadow:0 0 0 1px var(--line)}
+.opc{font-weight:400;color:var(--soft)}
+#dShare img{width:100%;border-radius:14px;display:block;background:var(--line);aspect-ratio:4/5;object-fit:cover}
+#dShare .enl{display:flex;gap:8px;align-items:center;margin-top:14px}
+#dShare .enl input{flex:1;font-size:14px}
+#dShare .fila{margin-top:14px}
 </style>
 </head>
 <body>
 <header class="barra">
   <a class="marca" href="/merry-christmas/">Merry <b>Christmas</b></a>
-  <nav><button class="ib" id="lang" type="button" aria-label="Language / Idioma">ES</button><a class="ib" href="/" title="Hyro Studios">Hyro</a></nav>
+  <nav><select class="ib" id="lang" aria-label="Language"></select><a class="ib" href="/" title="Hyro Studios">Hyro</a></nav>
 </header>
 <div class="escena" id="escena"><div class="pista" data-t="hint"></div></div>
 <main>
@@ -92,8 +108,13 @@ h1{font-size:clamp(36px,9vw,54px)}
     <textarea id="fMsg"></textarea>
     <p class="small" data-t="msgHint"></p>
     <label class="et" data-t="wrap"></label>
-    <div class="sw" id="swatches"></div>
-    <label class="et" data-t="add"></label>
+    <p class="sub" data-t="paper"></p>
+    <div class="sw" id="papeles"></div>
+    <p class="sub" data-t="pattern"></p>
+    <div class="pat" id="patrones"></div>
+    <p class="sub" data-t="ribbon"></p>
+    <div class="sw" id="cintas"></div>
+    <label class="et"><span data-t="add"></span> <span class="opc" data-t="optional"></span></label>
     <div class="adj">
       <input type="file" id="inFoto" accept="image/*" multiple><label for="inFoto" data-t="addPhoto"></label>
       <input type="file" id="inVideo" accept="video/*"><label for="inVideo" data-t="addVideo"></label>
@@ -106,30 +127,67 @@ h1{font-size:clamp(36px,9vw,54px)}
     <div class="fila"><button type="button" class="ghost" id="fCancel" data-t="cancel"></button><button class="btn rojo" id="fSend" data-t="put"></button></div>
   </form>
 </dialog>
+<dialog id="dShare">
+  <h2 data-t="shareT"></h2>
+  <img id="shImg" alt="">
+  <div class="enl"><input type="text" id="shUrl" readonly aria-label="Link"><button class="ghost" type="button" id="shCopy" data-t="copy"></button></div>
+  <div class="fila"><button class="btn rojo" type="button" id="shShare" data-t="shareBtn"></button><a class="ghost" id="shDown" data-t="download" download="merry-christmas.png" href="#"></a></div>
+  <div class="fila"><button class="ghost" type="button" id="shClose" data-t="close"></button></div>
+  <p class="small" id="shEstado" role="status"></p>
+</dialog>
 <dialog id="dGift"><div id="gv"></div><div class="fila"><button class="btn" id="gvClose" type="button" data-t="close"></button></div></dialog>
 
 <script src="/merry-christmas/three.min.js"></script>
-<script src="/merry-christmas/arbol3d.js?v=1"></script>
-<script src="/merry-christmas/navidad.js?v=1"></script>
+<script src="/merry-christmas/arbol3d.js?v=2"></script>
+<script src="/merry-christmas/navidad.js?v=2"></script>
 <script>
 {
 const N = window.Navidad, t = N.t, $ = id => document.getElementById(id);
 N.traducir();
-$('lang').textContent = N.lang === 'es' ? 'EN' : 'ES';
-$('lang').onclick = N.cambiar;
+N.selector($('lang'));
 
-const COLORES = [['#e0344a', 'Red'], ['#2f5a43', 'Green'], ['#d6a649', 'Gold'], ['#f1efe8', 'White'], ['#e98fa6', 'Pink'], ['#3d6fb0', 'Blue']];
-$('swatches').innerHTML = COLORES.map(([c, n], i) => `<input type="radio" name="wrap" id="w${i}" value="${c}" ${i ? '' : 'checked'}><label for="w${i}" style="--c:${c}" aria-label="${n}" title="${n}"></label>`).join('');
+/* envoltura: color del papel (cualquiera), diseño y cinta */
+const PAPELES = ['#e0344a', '#9e1b2e', '#2f5a43', '#1f3d2c', '#d6a649', '#f1efe8', '#e98fa6', '#3d6fb0', '#1d2a4d', '#7a4fb5', '#5ec2b7', '#1c1c1e'];
+const CINTAS = ['#f6f1e6', '#d6a649', '#e0344a', '#2f5a43', '#c0c4cc', '#1c1c1e'];
+const env = { papel: PAPELES[0], patron: 'estrellas', cinta: CINTAS[1] };
+function muestras(id, lista, clave) {
+  const cont = $(id);
+  cont.innerHTML = lista.map((c, i) => `<input type="radio" name="${clave}" id="${clave}${i}" value="${c}" ${c === env[clave] ? 'checked' : ''}><label for="${clave}${i}" style="--c:${c}" aria-label="${c}"></label>`).join('') +
+    `<span class="otro" title="${t('custom')}"><input type="color" aria-label="${t('custom')}" value="${env[clave]}"></span>`;
+  const otro = cont.querySelector('.otro'), picker = otro.querySelector('input');
+  cont.addEventListener('change', e => {
+    if (e.target.type === 'color') return;
+    env[clave] = e.target.value; otro.classList.remove('activo'); pintarPatrones();
+  });
+  picker.addEventListener('input', () => {
+    env[clave] = picker.value.toLowerCase(); otro.classList.add('activo');
+    cont.querySelectorAll('input[type=radio]').forEach(r => r.checked = false); pintarPatrones();
+  });
+}
+function pintarPatrones() {
+  $('patrones').querySelectorAll('button').forEach(b => {
+    const cv = b.querySelector('canvas'), x = cv.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    Envolturas.dibujar(x, cv.width, env.papel, b.dataset.p, env.cinta);
+    b.setAttribute('aria-pressed', String(b.dataset.p === env.patron));
+  });
+}
+$('patrones').innerHTML = Envolturas.PATRONES.map(p => `<button type="button" data-p="${p}" aria-pressed="false"><canvas width="112" height="112"></canvas><span>${t('p_' + p)}</span></button>`).join('');
+$('patrones').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { env.patron = b.dataset.p; pintarPatrones(); } });
+muestras('papeles', PAPELES, 'papel');
+muestras('cintas', CINTAS, 'cinta');
+pintarPatrones();
+function envolturaActual() { return env.papel + '|' + env.patron + '|' + env.cinta; }
 
 const partes = location.pathname.split('/').filter(Boolean);
 const arbolId = decodeURIComponent(partes[2] || new URLSearchParams(location.search).get('id') || '');
 const vista = new URLSearchParams(location.search).get('vista') === '1';
 const mio = N.misArboles().find(a => a.id === arbolId);
-let datos = null, abierto = false, cfg = null;
+let datos = null, abierto = false, formaPuesta = false, yaCargo = false;
 
-const arbol = (() => { try { return Arbol3D($('escena'), { alTocarRegalo: verRegalo }); } catch (_) { return { ponerRegalos() {}, abrir() {} }; } })();
+const arbol = (() => { try { return Arbol3D($('escena'), { alTocarRegalo: verRegalo }); } catch (_) { return { ponerRegalos() {}, abrir() {}, setForma() {}, captura: null }; } })();
 
-function colorOk(c) { return /^#[0-9a-f]{6}$/i.test(c) ? c : '#e0344a'; }
+function colorOk(c) { return Envolturas.leer(c).papel; }
 function trae(g) {
   const c = g.cuenta || {}, p = [];
   if (c.foto) p.push(c.foto === 1 ? t('photo1') : t('photoN', { n: c.foto }));
@@ -235,10 +293,18 @@ async function cargar() {
     if (mio) q.set('clave', mio.clave);
     if (vista) q.set('vista', '1');
     datos = await N.api('/api/navidad/arboles/' + encodeURIComponent(arbolId) + (q.toString() ? '?' + q : ''));
+    if (!formaPuesta) { arbol.setForma && arbol.setForma(datos.arbol.forma); formaPuesta = true; }
     const antes = abierto; abierto = esAbierto();
     if (abierto !== antes) $('lista').textContent = '';
     if ($('estado').textContent === t('loading')) $('estado').textContent = '';
     pintar();
+    if (!yaCargo) {
+      yaCargo = true;
+      if (new URLSearchParams(location.search).get('nuevo') === '1') {
+        history.replaceState(null, '', location.pathname);
+        setTimeout(abrirCompartir, 1800);
+      } else if (datos.esDueno) setTimeout(subirVistaPrevia, 3000);
+    }
   } catch (e) {
     if (e.status === 404) { $('tname').textContent = t('notFound'); $('giftBtn').disabled = true; $('shareBtn').disabled = true; }
     else $('estado').textContent = e.message;
@@ -262,11 +328,47 @@ async function quitar(id) {
   v.append(b); d.showModal();
 }
 
-$('shareBtn').onclick = async () => {
-  const url = location.origin + '/merry-christmas/t/' + encodeURIComponent(arbolId);
-  const titulo = datos ? datos.arbol.nombre : 'Merry Christmas';
-  try { if (navigator.share) { await navigator.share({ title: titulo, text: t('leave') + ' 🎁', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(url); $('estado').textContent = t('copied') + ': ' + url; } catch (_) { $('estado').textContent = url; }
+/* compartir: enlace único de cada árbol + imagen para descargar */
+const enlaceArbol = () => location.origin + '/merry-christmas/t/' + encodeURIComponent(arbolId);
+let archivoImg = null;
+async function subirVistaPrevia() {
+  if (!mio || !arbol.captura || !datos) return;
+  try {
+    const c = await N.imagen(arbol, datos.arbol.nombre, enlaceArbol().replace(/^https?:\/\//, ''), 1200, 630);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if (blob) await fetch('/api/navidad/arboles/' + encodeURIComponent(arbolId) + '/imagen', { method: 'POST', headers: { 'x-clave': mio.clave, 'content-type': 'image/jpeg' }, body: blob });
+  } catch (_) {}
+}
+async function abrirCompartir() {
+  if (!datos) return;
+  const url = enlaceArbol();
+  $('shUrl').value = url; $('shEstado').textContent = '';
+  $('dShare').showModal();
+  if (!arbol.captura) return;
+  const c = await N.imagen(arbol, datos.arbol.nombre, url.replace(/^https?:\/\//, ''), 1080, 1350);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  if (!blob) return;
+  if ($('shImg').src.startsWith('blob:')) URL.revokeObjectURL($('shImg').src);
+  const bu = URL.createObjectURL(blob);
+  $('shImg').src = bu; $('shDown').href = bu;
+  const nom = (datos.arbol.nombre || 'tree').replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-') || 'tree';
+  $('shDown').download = 'merry-christmas-' + nom + '.png';
+  archivoImg = new File([blob], $('shDown').download, { type: 'image/png' });
+  subirVistaPrevia();
+}
+$('shareBtn').onclick = abrirCompartir;
+$('shClose').onclick = () => $('dShare').close();
+$('shCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('shUrl').value); $('shEstado').textContent = t('copied'); }
+  catch (_) { $('shUrl').select(); }
+};
+$('shShare').onclick = async () => {
+  const url = $('shUrl').value, titulo = datos ? datos.arbol.nombre : 'Merry Christmas', texto = t('imgLeave') + ' 🎁 ' + t('imgOpens');
+  try {
+    if (archivoImg && navigator.canShare && navigator.canShare({ files: [archivoImg] })) { await navigator.share({ title: titulo, text: texto + '\n' + url, files: [archivoImg] }); return; }
+    if (navigator.share) { await navigator.share({ title: titulo, text: texto, url }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); $('shEstado').textContent = t('copied'); } catch (_) { $('shUrl').select(); }
 };
 
 /* ---------- dejar un regalo ---------- */
@@ -400,7 +502,7 @@ $('gvClose').onclick = () => $('dGift').close();
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const de = $('fDe').value.trim(), mensaje = $('fMsg').value.trim();
-  const color = document.querySelector('input[name=wrap]:checked').value;
+  const color = envolturaActual();
   if (!de) { $('fErr').textContent = t('needName'); $('fDe').focus(); return; }
   if (!mensaje && !items.length) { $('fErr').textContent = t('needSome'); return; }
   const btn = $('fSend'); btn.disabled = true; $('fErr').textContent = '';

@@ -11,19 +11,19 @@ async function medioCon(db, mid) {
 }
 
 export async function onRequestPut(context) {
-  if (!mismoOrigen(context.request)) return error("Origen no permitido", 403);
+  if (!mismoOrigen(context.request)) return error(context.request, "origin", 403);
   const env = context.env, db = env.DB;
   await esquema(db);
   const url = new URL(context.request.url);
   const m = await medioCon(db, String(context.params.mid || ""));
-  if (!m || m.estado !== "subiendo" || !m.token || url.searchParams.get("t") !== m.token) return error("Subida no válida.", 403);
+  if (!m || m.estado !== "subiendo" || !m.token || url.searchParams.get("t") !== m.token) return error(context.request, "upload", 403);
   const n = Math.floor(Number(url.searchParams.get("n") || 0));
-  if (!(n >= 0 && n < m.partes)) return error("Parte no válida.");
+  if (!(n >= 0 && n < m.partes)) return error(context.request, "part");
 
   if (m.almacen === "r2") {
-    if (!env.NAVIDAD) return error("Almacenamiento no disponible.", 503);
+    if (!env.NAVIDAD) return error(context.request, "noStore", 503);
     const largo = Number(context.request.headers.get("content-length"));
-    if (largo !== m.tam) return error("El archivo no coincide con lo anunciado.");
+    if (largo !== m.tam) return error(context.request, "mismatch");
     await env.NAVIDAD.put("medios/" + m.id, context.request.body, { httpMetadata: { contentType: m.mime } });
     await db.prepare("UPDATE nav_medios SET recibidas = partes WHERE id = ?").bind(m.id).run();
     return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json" } });
@@ -31,7 +31,7 @@ export async function onRequestPut(context) {
 
   const datos = await context.request.arrayBuffer();
   const esperado = n === m.partes - 1 ? m.tam - TROZO * (m.partes - 1) : TROZO;
-  if (datos.byteLength !== esperado) return error("El trozo no tiene el tamaño esperado.");
+  if (datos.byteLength !== esperado) return error(context.request, "mismatch");
   await db.batch([
     db.prepare("INSERT OR REPLACE INTO nav_partes (medio_id, n, datos) VALUES (?, ?, ?)").bind(m.id, n, datos),
     db.prepare("UPDATE nav_medios SET recibidas = (SELECT COUNT(*) FROM nav_partes WHERE medio_id = ?) WHERE id = ?").bind(m.id, m.id),
@@ -56,7 +56,7 @@ export async function onRequestGet(context) {
   if (!m || m.estado !== "listo") return new Response("No encontrado", { status: 404 });
   const url = new URL(context.request.url);
   if (!abierto(m.arbol_creado) && !(url.searchParams.get("vista") === "1" && (await puedeVerAntes(context)))) {
-    return new Response("Este regalo se abre el 25 de diciembre", { status: 403 });
+    return new Response("This gift opens on December 25", { status: 403 });
   }
   const base = {
     "content-type": m.mime,
