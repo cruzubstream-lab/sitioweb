@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas tree · Hyro Studios</title>
+<meta name="description" content="Leave a gift under this Christmas tree: a message, photos, audio or a video. It opens on December 25.">
+<meta property="og:title" content="Christmas tree">
+<meta property="og:description" content="Leave a gift under my tree. It opens on December 25.">
+<meta property="og:image" content="https://hyrostudios.com/merry-christmas/og-navidad.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/merry-christmas/navidad.css?v=1">
+<style>
+h1{font-size:clamp(36px,9vw,54px)}
+.meta{margin:6px 0 0}
+.aviso{background:var(--card);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+.cuenta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0;padding:16px 0;border-block:1px solid var(--line)}
+.cuenta strong{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:30px;color:var(--red)}
+#gcount{font-weight:700;margin:0}
+#gsub{margin:0}
+.acts{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:20px}
+.acts .btn{flex:1 1 220px}
+#estado{min-height:1.2em;margin:12px 0 0}
+#lista{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+#lista>li{background:var(--card);border-radius:16px;padding:16px 18px;border-left:7px solid var(--c)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.who{font-weight:700}
+.trae{margin:4px 0 0;color:var(--soft);font-size:14px}
+.msg{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.msg.corto{max-height:11.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.mas{margin-top:4px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,45%),1fr));gap:8px;margin-top:12px}
+.fotos a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line)}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.medio video{width:100%;max-height:70vh;border-radius:12px;background:#000;margin-top:12px;display:block}
+.medio audio{width:100%;margin-top:12px;display:block}
+.quitar{min-height:40px;padding:0 14px;font-size:14px}
+/* formulario */
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw label{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw input:checked+label{border-color:var(--ink)}
+.sw input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+.adj{display:flex;gap:8px;flex-wrap:wrap}
+.adj label,.adj button{flex:1 1 130px;min-height:48px;border-radius:14px;border:1px dashed var(--soft);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;cursor:pointer;padding:0 10px;text-align:center}
+.adj input{position:absolute;opacity:0;width:1px;height:1px}
+.adj button.grabando{border-style:solid;border-color:var(--red);color:var(--red)}
+#items{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+#items li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:8px}
+#items .pv{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--soft)}
+#items .nm{flex:1;font-size:14px;overflow-wrap:anywhere}
+#items button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px}
+.barrap{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}
+.barrap i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#fErr{color:var(--red);min-height:1.2em;margin:10px 0 0}
+#gv .msg{max-height:none}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/merry-christmas/">Merry <b>Christmas</b></a>
+  <nav><button class="ib" id="lang" type="button" aria-label="Language / Idioma">ES</button><a class="ib" href="/" title="Hyro Studios">Hyro</a></nav>
+</header>
+<div class="escena" id="escena"><div class="pista" data-t="hint"></div></div>
+<main>
+  <h1 id="tname">&nbsp;</h1>
+  <p class="meta tenue" id="made"></p>
+  <p class="aviso" id="dueno" hidden data-t="yours"></p>
+  <p class="aviso" id="vistaAv" hidden data-t="preview"></p>
+  <div class="cuenta"><strong id="cd"></strong><span id="cdl"></span></div>
+  <p id="gcount"></p>
+  <p id="gsub" class="tenue"></p>
+  <div class="acts">
+    <button class="btn" id="giftBtn" type="button" data-t="leave"></button>
+    <button class="ghost" id="shareBtn" type="button" data-t="share"></button>
+    <a class="link" href="/merry-christmas/" data-t="makeYours"></a>
+  </div>
+  <p id="estado" class="small" role="status"></p>
+  <ul id="lista"></ul>
+</main>
+<footer><a href="/">hyrostudios.com</a></footer>
+
+<dialog id="dForm">
+  <form id="form" novalidate>
+    <h2 data-t="leave"></h2>
+    <label class="et" for="fDe" data-t="yourName"></label>
+    <input type="text" id="fDe" maxlength="40" autocomplete="name">
+    <label class="et" for="fMsg" data-t="msg"></label>
+    <textarea id="fMsg"></textarea>
+    <p class="small" data-t="msgHint"></p>
+    <label class="et" data-t="wrap"></label>
+    <div class="sw" id="swatches"></div>
+    <label class="et" data-t="add"></label>
+    <div class="adj">
+      <input type="file" id="inFoto" accept="image/*" multiple><label for="inFoto" data-t="addPhoto"></label>
+      <input type="file" id="inVideo" accept="video/*"><label for="inVideo" data-t="addVideo"></label>
+      <input type="file" id="inAudio" accept="audio/*"><label for="inAudio" data-t="addAudio"></label>
+      <button type="button" id="grabar" data-t="record"></button>
+    </div>
+    <ul id="items"></ul>
+    <div class="barrap" id="barra" hidden><i></i></div>
+    <p id="fErr" role="alert"></p>
+    <div class="fila"><button type="button" class="ghost" id="fCancel" data-t="cancel"></button><button class="btn rojo" id="fSend" data-t="put"></button></div>
+  </form>
+</dialog>
+<dialog id="dGift"><div id="gv"></div><div class="fila"><button class="btn" id="gvClose" type="button" data-t="close"></button></div></dialog>
+
+<script src="/merry-christmas/three.min.js"></script>
+<script src="/merry-christmas/arbol3d.js?v=1"></script>
+<script src="/merry-christmas/navidad.js?v=1"></script>
+<script>
+{
+const N = window.Navidad, t = N.t, $ = id => document.getElementById(id);
+N.traducir();
+$('lang').textContent = N.lang === 'es' ? 'EN' : 'ES';
+$('lang').onclick = N.cambiar;
+
+const COLORES = [['#e0344a', 'Red'], ['#2f5a43', 'Green'], ['#d6a649', 'Gold'], ['#f1efe8', 'White'], ['#e98fa6', 'Pink'], ['#3d6fb0', 'Blue']];
+$('swatches').innerHTML = COLORES.map(([c, n], i) => `<input type="radio" name="wrap" id="w${i}" value="${c}" ${i ? '' : 'checked'}><label for="w${i}" style="--c:${c}" aria-label="${n}" title="${n}"></label>`).join('');
+
+const partes = location.pathname.split('/').filter(Boolean);
+const arbolId = decodeURIComponent(partes[2] || new URLSearchParams(location.search).get('id') || '');
+const vista = new URLSearchParams(location.search).get('vista') === '1';
+const mio = N.misArboles().find(a => a.id === arbolId);
+let datos = null, abierto = false, cfg = null;
+
+const arbol = (() => { try { return Arbol3D($('escena'), { alTocarRegalo: verRegalo }); } catch (_) { return { ponerRegalos() {}, abrir() {} }; } })();
+
+function colorOk(c) { return /^#[0-9a-f]{6}$/i.test(c) ? c : '#e0344a'; }
+function trae(g) {
+  const c = g.cuenta || {}, p = [];
+  if (c.foto) p.push(c.foto === 1 ? t('photo1') : t('photoN', { n: c.foto }));
+  if (c.video) p.push(c.video === 1 ? t('video1') : t('videoN', { n: c.video }));
+  if (c.audio) p.push(c.audio === 1 ? t('audio1') : t('audioN', { n: c.audio }));
+  return p.join(' · ');
+}
+function esAbierto() {
+  if (!datos || !datos.abierto) return false;
+  return vista || Date.now() >= N.diaAbrir(datos.arbol.creado).getTime();
+}
+
+function tick() {
+  if (!datos) return;
+  if (abierto) { $('cd').textContent = t('merry'); $('cdl').textContent = t('openNow'); return; }
+  const s = Math.max(0, (N.diaAbrir(datos.arbol.creado) - Date.now()) / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  $('cd').textContent = d > 0 ? (d === 1 ? t('day') : t('days', { n: d })) : t('hm', { h, m });
+  $('cdl').textContent = d > 0 ? t('untilD', { h }) : t('untilH');
+  if (s <= 0) cargar();
+}
+
+/* contenido de un regalo abierto */
+function contenido(g, completo) {
+  const f = document.createDocumentFragment();
+  if (g.mensaje) {
+    const p = document.createElement('p'); p.className = 'msg'; p.textContent = g.mensaje; f.append(p);
+    if (!completo && g.mensaje.length > 600) {
+      p.classList.add('corto');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'link mas'; b.textContent = t('readMore');
+      b.onclick = () => { const c = p.classList.toggle('corto'); b.textContent = c ? t('readMore') : t('readLess'); };
+      f.append(b);
+    }
+  }
+  const ms = g.medios || [];
+  const fotos = ms.filter(m => m.tipo === 'foto');
+  if (fotos.length) {
+    const grid = document.createElement('div'); grid.className = 'fotos';
+    fotos.forEach(m => {
+      const a = document.createElement('a'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener';
+      const img = document.createElement('img'); img.src = m.url; img.loading = 'lazy'; img.alt = t('from', { n: g.de });
+      a.append(img); grid.append(a);
+    });
+    f.append(grid);
+  }
+  ms.filter(m => m.tipo !== 'foto').forEach(m => {
+    const w = document.createElement('div'); w.className = 'medio';
+    const el = document.createElement(m.tipo === 'video' ? 'video' : 'audio');
+    el.controls = true; el.preload = 'metadata'; el.src = m.url;
+    if (m.tipo === 'video') el.playsInline = true;
+    w.append(el); f.append(w);
+  });
+  return f;
+}
+
+function verRegalo(g) {
+  const v = $('gv'); v.textContent = '';
+  const h = document.createElement('h2'); h.textContent = abierto ? t('opened') : t('wrapped');
+  const de = document.createElement('p'); de.className = 'tenue'; de.textContent = t('from', { n: g.de || '…' });
+  v.append(h, de);
+  if (abierto) v.append(contenido(g, true));
+  else {
+    const p = document.createElement('p'); p.textContent = t('wrappedBody'); v.append(p);
+    const tr = trae(g); if (tr) { const q = document.createElement('p'); q.className = 'tenue'; q.textContent = t('inside') + ' ' + tr; v.append(q); }
+  }
+  $('dGift').showModal();
+}
+
+function pintar() {
+  const a = datos.arbol, gs = datos.regalos;
+  $('tname').textContent = a.nombre; document.title = a.nombre + ' · Merry Christmas';
+  $('made').textContent = t('made', { d: N.fecha(a.creado) });
+  $('dueno').hidden = !datos.esDueno;
+  $('vistaAv').hidden = !(vista && datos.abierto && Date.now() < N.diaAbrir(a.creado).getTime());
+  const n = gs.length;
+  $('gcount').textContent = n === 0 ? t('gifts0') : n === 1 ? t('gifts1') : t('giftsN', { n });
+  $('gsub').textContent = n ? (abierto ? t('openedSub') : t('waiting')) : t('first');
+  arbol.ponerRegalos(gs);
+  if (abierto) arbol.abrir();
+  const ul = $('lista'); ul.textContent = '';
+  gs.slice().reverse().forEach(g => {
+    const li = document.createElement('li'); li.style.setProperty('--c', colorOk(g.color));
+    const cab = document.createElement('div'); cab.className = 'cab';
+    const w = document.createElement('span'); w.className = 'who'; w.textContent = t('from', { n: g.de }); cab.append(w);
+    if (datos.esDueno) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost quitar'; b.textContent = t('del');
+      b.onclick = () => quitar(g.id); cab.append(b);
+    }
+    li.append(cab);
+    if (abierto) li.append(contenido(g, false));
+    else {
+      const p = document.createElement('p'); p.className = 'trae';
+      const tr = trae(g); p.textContent = t('wrapped') + (tr ? ' · ' + tr : ''); li.append(p);
+    }
+    ul.append(li);
+  });
+  tick();
+}
+
+async function cargar() {
+  try {
+    const q = new URLSearchParams();
+    if (mio) q.set('clave', mio.clave);
+    if (vista) q.set('vista', '1');
+    datos = await N.api('/api/navidad/arboles/' + encodeURIComponent(arbolId) + (q.toString() ? '?' + q : ''));
+    const antes = abierto; abierto = esAbierto();
+    if (abierto !== antes) $('lista').textContent = '';
+    if ($('estado').textContent === t('loading')) $('estado').textContent = '';
+    pintar();
+  } catch (e) {
+    if (e.status === 404) { $('tname').textContent = t('notFound'); $('giftBtn').disabled = true; $('shareBtn').disabled = true; }
+    else $('estado').textContent = e.message;
+  }
+}
+$('estado').textContent = t('loading');
+if (!arbolId) { $('tname').textContent = t('notFound'); } else cargar();
+setInterval(tick, 30000);
+setInterval(() => { if (document.visibilityState === 'visible' && datos && !$('dForm').open) cargar(); }, 60000);
+
+async function quitar(id) {
+  if (!mio) return;
+  const d = $('dGift'), v = $('gv'); v.textContent = '';
+  const h = document.createElement('h2'); h.textContent = t('delQ'); v.append(h);
+  const b = document.createElement('button'); b.className = 'btn rojo'; b.type = 'button'; b.textContent = t('del'); b.style.width = '100%';
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await N.api('/api/navidad/regalos/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'x-clave': mio.clave } }); d.close(); cargar(); }
+    catch (e) { b.disabled = false; b.textContent = e.message; }
+  };
+  v.append(b); d.showModal();
+}
+
+$('shareBtn').onclick = async () => {
+  const url = location.origin + '/merry-christmas/t/' + encodeURIComponent(arbolId);
+  const titulo = datos ? datos.arbol.nombre : 'Merry Christmas';
+  try { if (navigator.share) { await navigator.share({ title: titulo, text: t('leave') + ' 🎁', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); $('estado').textContent = t('copied') + ': ' + url; } catch (_) { $('estado').textContent = url; }
+};
+
+/* ---------- dejar un regalo ---------- */
+let items = [];
+const ACEPTA = {
+  foto: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+  audio: ['audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/x-m4a', 'audio/m4a', 'audio/webm', 'audio/ogg', 'audio/wav', 'audio/x-wav', 'audio/wave'],
+  video: ['video/mp4', 'video/quicktime', 'video/webm'],
+};
+const EXT = { m4a: 'audio/mp4', mp3: 'audio/mpeg', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', webm: 'video/webm', mp4: 'video/mp4', mov: 'video/quicktime', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
+function mimeDe(file) {
+  let m = (file.type || '').toLowerCase().split(';')[0];
+  if (!m) m = EXT[(file.name.split('.').pop() || '').toLowerCase()] || '';
+  return m;
+}
+function duracion(blob, tipo) {
+  return new Promise(res => {
+    const el = document.createElement(tipo === 'video' ? 'video' : 'audio');
+    const url = URL.createObjectURL(blob); let hecho = false;
+    const fin = v => { if (hecho) return; hecho = true; URL.revokeObjectURL(url); res(v); };
+    el.preload = 'metadata'; el.muted = true;
+    el.onloadedmetadata = () => {
+      if (el.duration === Infinity) { el.currentTime = 1e9; el.ontimeupdate = () => { el.ontimeupdate = null; fin(el.duration); }; }
+      else fin(el.duration);
+    };
+    el.onerror = () => fin(NaN);
+    setTimeout(() => fin(NaN), 8000);
+    el.src = url;
+  });
+}
+async function achicarFoto(file, mime) {
+  if (mime === 'image/gif') return { blob: file, mime };
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.86));
+    if (blob && (blob.size < file.size || !ACEPTA.foto.includes(mime))) return { blob, mime: 'image/jpeg' };
+  } catch (_) {}
+  return ACEPTA.foto.includes(mime) ? { blob: file, mime } : null;
+}
+const LIM = { foto: 15 * 1048576, audio: 20 * 1048576, video: 60 * 1048576 };
+async function agregar(files, tipoPedido) {
+  $('fErr').textContent = '';
+  for (const file of files) {
+    let mime = mimeDe(file), tipo = tipoPedido;
+    if (tipo === 'foto' || mime.startsWith('image/')) {
+      const r = await achicarFoto(file, mime);
+      if (!r) { $('fErr').textContent = t('badType', { f: file.name }); continue; }
+      if (r.blob.size > LIM.foto) { $('fErr').textContent = t('tooBig', { f: file.name }); continue; }
+      items.push({ blob: r.blob, mime: r.mime, tipo: 'foto', nombre: file.name, url: URL.createObjectURL(r.blob) });
+      continue;
+    }
+    if (mime === 'video/webm' && tipo === 'audio') mime = 'audio/webm';
+    if (mime === 'video/mp4' && tipo === 'audio') mime = 'audio/mp4';
+    tipo = ACEPTA.video.includes(mime) ? 'video' : ACEPTA.audio.includes(mime) ? 'audio' : null;
+    if (!tipo) { $('fErr').textContent = t('badType', { f: file.name }); continue; }
+    if (file.size > LIM[tipo]) { $('fErr').textContent = t('tooBig', { f: file.name }); continue; }
+    const dur = await duracion(file, tipo);
+    if (!(dur > 0)) { $('fErr').textContent = t('badType', { f: file.name }); continue; }
+    if (dur > 30.4) { $('fErr').textContent = t('tooLong', { f: file.name }); continue; }
+    items.push({ blob: file, mime, tipo, dur, nombre: file.name });
+  }
+  pintarItems();
+}
+function pintarItems() {
+  const ul = $('items'); ul.textContent = '';
+  items.forEach((it, i) => {
+    const li = document.createElement('li');
+    let pv;
+    if (it.tipo === 'foto') { pv = document.createElement('img'); pv.src = it.url; pv.alt = ''; }
+    else { pv = document.createElement('span'); pv.textContent = it.tipo === 'video' ? 'VIDEO' : 'AUDIO'; }
+    pv.className = 'pv';
+    const nm = document.createElement('span'); nm.className = 'nm';
+    nm.textContent = it.nombre + (it.dur ? ` · ${Math.round(it.dur)} s` : '') + ` · ${(it.blob.size / 1048576).toFixed(1)} MB`;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t('remove');
+    b.onclick = () => { if (it.url) URL.revokeObjectURL(it.url); items.splice(i, 1); pintarItems(); };
+    li.append(pv, nm, b); ul.append(li);
+  });
+}
+$('inFoto').onchange = e => { agregar([...e.target.files], 'foto'); e.target.value = ''; };
+$('inVideo').onchange = e => { agregar([...e.target.files], 'video'); e.target.value = ''; };
+$('inAudio').onchange = e => { agregar([...e.target.files], 'audio'); e.target.value = ''; };
+
+/* grabar audio (máx. 30 s) */
+let rec = null;
+$('grabar').onclick = async () => {
+  const btn = $('grabar');
+  if (rec) { rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const tipos = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+    const mt = tipos.find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x)) || '';
+    rec = new MediaRecorder(stream, mt ? { mimeType: mt } : {});
+    const trozos = [], ini = Date.now();
+    rec.ondataavailable = e => e.data.size && trozos.push(e.data);
+    const reloj = setInterval(() => {
+      const s = Math.floor((Date.now() - ini) / 1000);
+      btn.textContent = t('recording', { s }) + ' · ' + t('stop');
+      if (s >= 30) rec.stop();
+    }, 250);
+    rec.onstop = () => {
+      clearInterval(reloj); stream.getTracks().forEach(tr => tr.stop());
+      const mime = (rec.mimeType || 'audio/webm').split(';')[0].replace('video/', 'audio/');
+      const blob = new Blob(trozos, { type: mime });
+      const dur = Math.min(30, (Date.now() - ini) / 1000);
+      rec = null; btn.classList.remove('grabando'); btn.textContent = t('record');
+      if (blob.size) { items.push({ blob, mime, tipo: 'audio', dur, nombre: 'Audio ' + (items.filter(i => i.tipo === 'audio').length + 1) }); pintarItems(); }
+    };
+    rec.start(500);
+    btn.classList.add('grabando');
+  } catch (_) { rec = null; $('fErr').textContent = t('micNo'); }
+};
+
+function subir(url, blob, onProg) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', url);
+    x.upload.onprogress = e => onProg(e.loaded);
+    x.onload = () => x.status < 300 ? res() : rej(new Error((() => { try { return JSON.parse(x.responseText).error; } catch (_) { return 'Error ' + x.status; } })()));
+    x.onerror = () => rej(new Error(t('fail')));
+    x.send(blob);
+  });
+}
+
+$('giftBtn').onclick = () => { $('fErr').textContent = ''; $('barra').hidden = true; $('dForm').showModal(); };
+$('fCancel').onclick = () => { if (rec) rec.stop(); $('dForm').close(); };
+$('gvClose').onclick = () => $('dGift').close();
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const de = $('fDe').value.trim(), mensaje = $('fMsg').value.trim();
+  const color = document.querySelector('input[name=wrap]:checked').value;
+  if (!de) { $('fErr').textContent = t('needName'); $('fDe').focus(); return; }
+  if (!mensaje && !items.length) { $('fErr').textContent = t('needSome'); return; }
+  const btn = $('fSend'); btn.disabled = true; $('fErr').textContent = '';
+  const barra = $('barra'), relleno = barra.firstElementChild;
+  const total = items.reduce((s, i) => s + i.blob.size, 0) || 1;
+  let hecho = 0;
+  const prog = extra => { const p = Math.min(99, Math.round((hecho + extra) / total * 100)); relleno.style.width = p + '%'; btn.textContent = t('uploading', { p }); };
+  try {
+    const r = await N.api('/api/navidad/arboles/' + encodeURIComponent(arbolId) + '/regalos', {
+      method: 'POST',
+      body: JSON.stringify({ de, mensaje, color, medios: items.map(i => ({ mime: i.mime, tam: i.blob.size, dur: i.dur || 0 })) })
+    });
+    if (items.length) {
+      barra.hidden = false; prog(0);
+      for (const [k, it] of items.entries()) {
+        const m = r.medios[k], base = '/api/navidad/medios/' + encodeURIComponent(m.id) + '?t=' + encodeURIComponent(r.token);
+        if (r.almacen === 'r2') { await subir(base + '&n=0', it.blob, prog); hecho += it.blob.size; }
+        else {
+          for (let n = 0; n < m.partes; n++) {
+            const trozo = it.blob.slice(n * r.trozo, Math.min(it.blob.size, (n + 1) * r.trozo));
+            let intentos = 0;
+            for (;;) {
+              try { await subir(base + '&n=' + n, trozo, prog); break; }
+              catch (err) { if (++intentos >= 3) throw err; await new Promise(z => setTimeout(z, 1200 * intentos)); }
+            }
+            hecho += trozo.size;
+          }
+        }
+      }
+      await N.api('/api/navidad/regalos/' + encodeURIComponent(r.id) + '/listo', { method: 'POST', body: JSON.stringify({ t: r.token }) });
+    }
+    relleno.style.width = '100%';
+    items.forEach(i => i.url && URL.revokeObjectURL(i.url)); items = []; pintarItems();
+    $('form').reset();
+    $('dForm').close();
+    $('estado').textContent = t('sent');
+    cargar();
+  } catch (err) {
+    $('fErr').textContent = err.message || t('fail');
+  }
+  btn.disabled = false; btn.textContent = t('put');
+});
+}
+</script>
+</body>
+</html>

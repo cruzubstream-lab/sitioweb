@@ -5,7 +5,8 @@ const CSP = [
   "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: https:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob:",
   "connect-src 'self' https://accounts.google.com/gsi/ https://cloudflareinsights.com",
   "frame-src https://accounts.google.com/gsi/",
   "frame-ancestors 'none'",
@@ -30,7 +31,9 @@ export async function onRequest(context) {
   h.set("X-Content-Type-Options", "nosniff");
   h.set("X-Frame-Options", "DENY");
   h.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  // En Merry Christmas se puede grabar un audio para el regalo.
+  const mic = url.pathname.startsWith("/merry-christmas") ? "(self)" : "()";
+  h.set("Permissions-Policy", `camera=(), microphone=${mic}, geolocation=(), payment=()`);
   h.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   const tipo = h.get("content-type") || "";
   if (tipo.includes("text/html")) h.set("Content-Security-Policy", CSP);
